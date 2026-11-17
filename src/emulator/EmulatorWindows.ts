@@ -7,6 +7,7 @@ type EmulatorWindowMode = 'hide' | 'leave';
 const toMode = (value: unknown): EmulatorWindowMode => (value === 'leave' ? 'leave' : 'hide');
 
 const PID_FILE = /pid_(\d+)\.ini/;
+const HIDE_ATTEMPTS = 3;
 
 export class EmulatorWindows implements IDisposable {
   private readonly changeEmitter = new Emitter<void>();
@@ -31,10 +32,15 @@ export class EmulatorWindows implements IDisposable {
     if (mode === 'leave') {
       return;
     }
-    try {
-      await this.hideWindow(serial);
-    } catch (error) {
-      this.logger.error(`Could not hide the window of ${serial}`, error);
+    for (let attempt = 1; attempt <= HIDE_ATTEMPTS; attempt += 1) {
+      try {
+        await this.hideWindow(serial);
+        return;
+      } catch (error) {
+        if (attempt === HIDE_ATTEMPTS) {
+          this.logger.error(`Could not hide the window of ${serial}`, error);
+        }
+      }
     }
   }
 

@@ -131,7 +131,7 @@ export class MirrorViewProvider implements vscode.WebviewViewProvider, IDisposab
       return;
     }
     if (message.type === 'boot-device') {
-      void vscode.commands.executeCommand(CommandIds.bootSimulator, message.deviceId);
+      void vscode.commands.executeCommand(CommandIds.bootDevice, message.deviceId);
       return;
     }
     if (message.type === 'show-in-simulator') {

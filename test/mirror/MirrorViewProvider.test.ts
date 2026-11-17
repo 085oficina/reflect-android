@@ -95,7 +95,7 @@ describe('MirrorViewProvider', () => {
     resolve();
     view.webview.received.fire(from({ type: 'boot-device', deviceId: 'UDID-1' }));
     view.webview.received.fire(from({ type: 'show-in-simulator' }));
-    expect(commands.executeCommand).toHaveBeenCalledWith('reflect.bootSimulator', 'UDID-1');
+    expect(commands.executeCommand).toHaveBeenCalledWith('reflect.bootDevice', 'UDID-1');
     expect(commands.executeCommand).toHaveBeenCalledWith('reflect.showInSimulator');
   });
 

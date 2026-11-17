@@ -10,9 +10,14 @@ class FakeConsole implements IEmulatorConsole {
   windowType = 'windowtype=qtwindow';
   discoveryPath = DISCOVERY_PATH;
   failure: Error | undefined;
+  timeoutsLeft = 0;
 
   run(serial: string, args: readonly string[]): Promise<string> {
     this.calls.push(`${serial} ${args.join(' ')}`);
+    if (this.timeoutsLeft > 0) {
+      this.timeoutsLeft -= 1;
+      return Promise.reject(new Error('Command failed: adb emu avd windowtype'));
+    }
     if (this.failure) {
       return Promise.reject(this.failure);
     }
@@ -91,6 +96,24 @@ describe('EmulatorWindows', () => {
     expect(logger.errors).toEqual([{ message: 'Could not hide the window of emulator-5554', error: new Error('No emulator process for emulator-5554') }]);
     expect(windows.isHidden('emulator-5554')).toBe(false);
     expect(changes).not.toHaveBeenCalled();
+  });
+
+  it('tries again when the emulator console is slow to answer', async () => {
+    const { windows, console, apps, logger } = setup();
+    console.timeoutsLeft = 2;
+    await windows.hide('emulator-5554');
+    expect(apps.calls).toEqual(['hide 47899']);
+    expect(windows.isHidden('emulator-5554')).toBe(true);
+    expect(logger.errors).toEqual([]);
+  });
+
+  it('gives up after three failed attempts', async () => {
+    const { windows, console, apps, logger } = setup();
+    console.timeoutsLeft = 3;
+    await windows.hide('emulator-5554');
+    expect(console.calls).toEqual(Array(3).fill('emulator-5554 avd windowtype'));
+    expect(apps.calls).toEqual([]);
+    expect(logger.errors).toHaveLength(1);
   });
 
   it('shows a hidden emulator window again', async () => {

@@ -1,3 +1,4 @@
+import { EventEmitter } from 'node:events';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -22,15 +23,23 @@ const io = vi.hoisted(() => ({
     if (file === 'xcrun' && args[1] === 'boot' && io.bootedJson) {
       io.simctlJson = io.bootedJson;
     }
-    callback(null, file === 'xcrun' ? io.simctlJson : args.includes('emu') ? io.emulatorConsole(args) : undefined);
+    callback(null, file === 'xcrun' ? io.simctlJson : args.includes('emu') ? io.emulatorConsole(args) : io.androidTools(file, args));
     return { stdin: null };
   }),
-  emulatorConsole: (args: string[]): string => (args.includes('windowtype') ? 'windowtype=qtwindow\r\nOK\r\n' : '/avd/running/pid_47899.ini\r\nOK\r\n'),
+  emulatorConsole: (args: string[]): string =>
+    args.includes('windowtype') ? 'windowtype=qtwindow\r\nOK\r\n' : args.includes('name') ? 'Pixel_4\r\nOK\r\n' : '/avd/running/pid_47899.ini\r\nOK\r\n',
+  androidTools: (file: string, args: string[]): string | undefined => (file.endsWith('emulator') ? io.avdList : args.includes('getprop') ? '1\n' : undefined),
+  avdList: '',
+  spawn: vi.fn((_file: string, _args: string[], _options: unknown) => {
+    const child = Object.assign(new EventEmitter(), { unref: vi.fn() });
+    setImmediate(() => child.emit('spawn'));
+    return child;
+  }),
   scrcpyClient: undefined as unknown,
   startFailure: undefined as Error | undefined,
 }));
 
-vi.mock('node:child_process', () => ({ execFile: io.execFile }));
+vi.mock('node:child_process', () => ({ execFile: io.execFile, spawn: io.spawn }));
 
 vi.mock('../src/ios/nodeAdapters', () => ({
   assertExecutable: () => Promise.resolve(),
@@ -107,6 +116,7 @@ const { activate, deactivate } = await import('../src/extension');
 beforeEach(() => {
   io.simctlJson = '{"devices":{}}';
   io.bootedJson = undefined;
+  io.avdList = '';
   vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('ECONNREFUSED'))));
 });
 
@@ -130,7 +140,7 @@ const setup = async (devices = [tangoDevice()]) => {
   const context = await createContext();
   activate(context as unknown as vscode.ExtensionContext);
   await flushPromises();
-  return { context, scrcpy, channel: window.outputChannels[0]! };
+  return { context, scrcpy, observer, channel: window.outputChannels[0]! };
 };
 
 const openDevice = async (command = 'reflect.openDevice') => {
@@ -162,7 +172,7 @@ describe('extension', () => {
     expect(commands.registered.has('reflect.bootSimulator')).toBe(true);
     expect(commands.registered.has('reflect.showInSimulator')).toBe(true);
     expect(commands.registered.has('reflect.showDeviceWindow')).toBe(true);
-    expect(context.subscriptions).toHaveLength(57);
+    expect(context.subscriptions).toHaveLength(59);
   });
 
   it('mirrors in the secondary side bar by default', async () => {
@@ -521,7 +531,7 @@ describe('extension', () => {
       await setupOn('linux');
       await commands.registered.get('reflect.openDevice')?.('emulator-5554');
       await vi.waitFor(() => expect(window.outputChannels[0]?.lines).toContain('info Emulator window of emulator-5554: leave'));
-      expect(io.execFile.mock.calls.some(([, args]) => args.includes('emu'))).toBe(false);
+      expect(io.execFile.mock.calls.some(([, args]) => args.includes('windowtype') || args.includes('discoverypath'))).toBe(false);
       expect(osascriptCalls()).toEqual([]);
     });
   });
@@ -594,6 +604,22 @@ describe('extension', () => {
       expect(commands.executeCommand).toHaveBeenCalledWith('reflect.openDevice', 'UDID-1');
     }, 10_000);
   });
+
+  it('lists installed Android emulators and starts one without a window from the Boot button', async () => {
+    io.avdList = 'Pixel_4\n';
+    const { observer } = await setup();
+    io.spawn.mockImplementationOnce((file: string, args: string[], options: unknown) => {
+      observer.emitList([tangoDevice({ serial: 'emulator-5554', model: 'sdk_gphone64_arm64' })]);
+      return io.spawn.getMockImplementation()!(file, args, options);
+    });
+    await commands.registered.get('reflect.bootDevice')?.('avd:Pixel_4');
+    expect(commands.executeCommand).toHaveBeenCalledWith('reflect.startEmulator', 'avd:Pixel_4');
+    commands.executeCommand.mockClear();
+    await commands.registered.get('reflect.startEmulator')?.('avd:Pixel_4');
+    expect(io.spawn).toHaveBeenCalledWith(expect.stringMatching(/emulator$/), ['-avd', 'Pixel_4', '-no-window', '-no-boot-anim', '-no-audio'], { detached: true, stdio: 'ignore' });
+    expect(window.withProgress).toHaveBeenCalledWith(expect.objectContaining({ title: 'Reflect: Starting Pixel 4…' }), expect.any(Function));
+    expect(commands.executeCommand).toHaveBeenCalledWith('reflect.openDevice', 'emulator-5554');
+  }, 10_000);
 
   it('starts the adb server with the configured adb when it is not running', async () => {
     const adb = await createFakeAdb(join(await createTempRoot(), 'bin'));
