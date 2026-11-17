@@ -225,6 +225,17 @@
         "icon": "$(play)"
       },
       {
+        "command": "reflect.startEmulator",
+        "title": "Start Android Emulator",
+        "category": "Reflect",
+        "icon": "$(play)"
+      },
+      {
+        "command": "reflect.bootDevice",
+        "title": "Boot Device",
+        "category": "Reflect"
+      },
+      {
         "command": "reflect.showInSimulator",
         "title": "Show in Simulator",
         "category": "Reflect",
@@ -418,6 +429,10 @@
         {
           "command": "reflect.bootSimulator",
           "when": "isMac"
+        },
+        {
+          "command": "reflect.bootDevice",
+          "when": "false"
         },
         {
           "command": "reflect.showInSimulator",

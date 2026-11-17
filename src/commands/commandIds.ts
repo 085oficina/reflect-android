@@ -1,7 +1,9 @@
 export const CommandIds = {
   openDevice: 'reflect.openDevice',
   openDeviceInEditor: 'reflect.openDeviceInEditor',
+  bootDevice: 'reflect.bootDevice',
   bootSimulator: 'reflect.bootSimulator',
+  startEmulator: 'reflect.startEmulator',
   showInSimulator: 'reflect.showInSimulator',
   showDeviceWindow: 'reflect.showDeviceWindow',
   moveToEditor: 'reflect.moveToEditor',

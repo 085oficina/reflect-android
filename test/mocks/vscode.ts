@@ -104,6 +104,8 @@ export class FakeTreeView {
 
 export const ViewColumn = { Active: -1, Beside: -2, One: 1 } as const;
 
+export const ProgressLocation = { SourceControl: 1, Window: 10, Notification: 15 } as const;
+
 export class FakeStatusBarItem {
   text = '';
   tooltip: string | undefined;
@@ -221,6 +223,7 @@ const configuration = new Map<string, unknown>();
 const viewProviders = new Map<string, { resolveWebviewView(view: unknown): void }>();
 
 export const window = {
+  withProgress: vi.fn((_options: { readonly title?: string }, task: (progress: { report(value: unknown): void }) => Promise<unknown>) => task({ report: () => undefined })),
   statusBarItems: [] as FakeStatusBarItem[],
   panels: [] as FakeWebviewPanel[],
   outputChannels: [] as FakeOutputChannel[],

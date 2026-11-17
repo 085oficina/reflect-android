@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
@@ -15,6 +15,10 @@ import { SimctlRunner } from './ios/SimctlRunner';
 import { SimulatorAppWindow } from './ios/SimulatorAppWindow';
 import { SimulatorDiscovery } from './ios/SimulatorDiscovery';
 import { AdbEmulatorConsole } from './emulator/AdbEmulatorConsole';
+import { AvdDiscovery } from './emulator/AvdDiscovery';
+import { AvdTool, EMULATOR_EXECUTABLE } from './emulator/AvdTool';
+import { RunningAvds } from './emulator/RunningAvds';
+import { spawnDetached } from './emulator/spawnDetached';
 import { EmulatorWindows } from './emulator/EmulatorWindows';
 import { MacAppVisibility } from './emulator/MacAppVisibility';
 import type { EmulatorExecFile } from './emulator/types';
@@ -33,7 +37,9 @@ import { CommandIds } from './commands/commandIds';
 import { CopyValueCommand } from './commands/CopyValueCommand';
 import { InspectCommand, OpenComponentSourceCommand, StopInspectingCommand } from './commands/InspectCommands';
 import { MoveMirrorCommand } from './commands/MoveMirrorCommand';
+import { BootDeviceCommand } from './commands/BootDeviceCommand';
 import { BootSimulatorCommand } from './commands/BootSimulatorCommand';
+import { StartEmulatorCommand } from './commands/StartEmulatorCommand';
 import { ShowInSimulatorCommand } from './commands/ShowInSimulatorCommand';
 import { ShowDeviceWindowCommand } from './commands/ShowDeviceWindowCommand';
 import { OpenDeviceCommand } from './commands/OpenDeviceCommand';
@@ -101,7 +107,10 @@ const DEVICE_INFO_INTERVAL_MS = 5_000;
 const SIMCTL_TIMEOUT_MS = 15_000;
 const XATTR_TIMEOUT_MS = 5_000;
 const SIMULATOR_APP_TIMEOUT_MS = 10_000;
-const EMULATOR_CONSOLE_TIMEOUT_MS = 5_000;
+const EMULATOR_CONSOLE_TIMEOUT_MS = 10_000;
+const AVD_TOOL_TIMEOUT_MS = 10_000;
+const AVD_POLL_INTERVAL_MS = 5_000;
+const EMULATOR_START_TIMING = { pollMs: 1_000, timeoutMs: 180_000 };
 const APP_VISIBILITY_TIMEOUT_MS = 10_000;
 const SIMULATOR_BOOT_TIMEOUT_MS = 60_000;
 const SIMCTL_BOOT_TIMEOUT_MS = 120_000;
@@ -188,9 +197,13 @@ export function activate(context: vscode.ExtensionContext): void {
   );
   const discoverySources: IDeviceDiscovery[] = [tracker];
   const hidesEmulatorWindows = process.platform === 'darwin';
+  const emulatorConsole = new AdbEmulatorConsole(locator, execFile as EmulatorExecFile, EMULATOR_CONSOLE_TIMEOUT_MS);
+  const avdTool = new AvdTool(locator, execFile as EmulatorExecFile, spawnDetached(spawn), EMULATOR_EXECUTABLE, AVD_TOOL_TIMEOUT_MS);
+  const runningAvds = new RunningAvds(emulatorConsole);
+  discoverySources.push(new AvdDiscovery(avdTool, tracker, runningAvds, logger, AVD_POLL_INTERVAL_MS));
   const emulatorWindows = new EmulatorWindows(
     () => (hidesEmulatorWindows ? reflectSetting<string>('android.emulatorWindow') : 'leave'),
-    new AdbEmulatorConsole(locator, execFile as EmulatorExecFile, EMULATOR_CONSOLE_TIMEOUT_MS),
+    emulatorConsole,
     new MacAppVisibility(new ExecFileProcessRunner(promisify(execFile), APP_VISIBILITY_TIMEOUT_MS)),
     logger,
   );
@@ -379,6 +392,21 @@ export function activate(context: vscode.ExtensionContext): void {
       async (deviceId) => void (await vscode.commands.executeCommand(CommandIds.openDevice, deviceId)),
       errors,
       SIMULATOR_BOOT_TIMEOUT_MS,
+    ),
+    new StartEmulatorCommand(
+      avdTool,
+      discovery,
+      runningAvds,
+      picker,
+      async (deviceId) => void (await vscode.commands.executeCommand(CommandIds.openDevice, deviceId)),
+      (title, task) => Promise.resolve(vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: `Reflect: ${title}` }, task)),
+      errors,
+      EMULATOR_START_TIMING,
+    ),
+    new BootDeviceCommand(
+      () => discovery.devices,
+      { ios: CommandIds.bootSimulator, android: CommandIds.startEmulator },
+      async (commandId, deviceId) => void (await vscode.commands.executeCommand(commandId, deviceId)),
     ),
     new ShowInSimulatorCommand(simulatorWindow, errors),
     new ShowDeviceWindowCommand(emulatorWindows, errors),
