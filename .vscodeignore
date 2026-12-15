@@ -24,3 +24,5 @@ docs/superpowers/**
 .superpowers/**
 # the iOS helper (built by `npm run build:ios-helper`) must ship in the VSIX
 !assets/ios-helper/**
+assets/demo-android.gif
+assets/demo-ios.gif

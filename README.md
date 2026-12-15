@@ -29,6 +29,10 @@ Under the hood Reflect uses the [scrcpy](https://github.com/Genymobile/scrcpy) p
 
 ### Mirror and control
 
+<p align="center">
+  <img src="assets/demo-android.gif" width="900" alt="Reflect mirroring a Galaxy phone in VS Code: text typed on the Mac keyboard, a task checked with the mouse, and a title edited in the code showing up on the phone through Fast Refresh">
+</p>
+
 - **Lives in the Secondary Side Bar**, right next to your code. Move it to an editor tab and back with one click (**Move to Editor Tab** / **Move to Side Bar**).
 - **Live mirroring** of a USB-connected device with correct aspect ratio and low latency.
 - **Touch and drag** with the mouse and **scroll** with the wheel or trackpad.
@@ -80,7 +84,11 @@ Tested with an Android Studio emulator (API 37, arm64) on macOS.
 
 ### iOS Simulator
 
-On a Mac, Reflect also mirrors the iOS Simulators you already have in Xcode, in the same side bar and with the same tools. Booted simulators show up under **iOS Simulators** in the empty Device view (and in the device picker); press **Bring to Reflect** to mirror one. Shut-down simulators have a **Boot** button that boots them headless — no Simulator window appears — and opens them as soon as they are ready.
+<p align="center">
+  <img src="assets/demo-ios.gif" width="900" alt="Reflect mirroring an iPhone 17 Pro simulator in VS Code: text typed on the Mac keyboard, a task checked with the mouse, and a title edited in the code showing up on the simulator through Fast Refresh">
+</p>
+
+On a Mac, Reflect also mirrors the iOS Simulators you already have in Xcode, in the same side bar and with the same tools. Booted simulators show up under **iOS Simulators** in the empty Device view (and in the device picker); press **Bring to Reflect** to mirror one. Shut-down simulators have a **Boot** button that boots them headless (no Simulator window appears) and opens them as soon as they are ready.
 
 **Requirements**
 
