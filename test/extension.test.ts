@@ -183,7 +183,7 @@ describe('extension', () => {
     await openDevice();
     expect(commands.executeCommand).toHaveBeenCalledWith('reflect.deviceView.focus');
     expect(window.panels).toEqual([]);
-    expect(view.webview.posted).toContainEqual({ deviceId: 'R5CX123', message: { type: 'session-state', state: 'streaming', deviceName: 'SM F741B' } });
+    await vi.waitFor(() => expect(view.webview.posted).toContainEqual({ deviceId: 'R5CX123', message: { type: 'session-state', state: 'streaming', deviceName: 'SM F741B' } }));
   });
 
   it('sends the platform device frame when the mirror webview is ready', async () => {
