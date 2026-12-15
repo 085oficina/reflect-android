@@ -72,6 +72,8 @@ Below the mirror, a single **Tools** panel groups everything about the device an
 
 Emulators from Android Studio (or started with the `emulator` command) are regular `adb` devices, so everything above works on them: mirroring, control, screenshots and recordings, and every Tools tab. Running emulators show up under **Android Emulators** in the empty Device view and in the device picker; press **Bring to Reflect** to mirror one.
 
+Emulators you have installed but not running are listed there too, with a **Boot** button (also **Reflect: Start Android Emulator** in the Command Palette). Reflect starts the emulator without a window, waits for Android to finish booting and opens the mirror. Emulators started this way have no window to show, so stop them with `adb -s <serial> emu kill` (for example `adb -s emulator-5554 emu kill`).
+
 **The emulator window.** On macOS, bringing an emulator into Reflect hides its window, so the device lives only in your editor. The emulator keeps running (it is hidden like any app with <kbd>Cmd</kbd>+<kbd>H</kbd>, and its Dock icon stays). When the mirror closes, the emulator's row in the empty Device view has a **Show Window** button that brings the window back; clicking the emulator in the Dock works too. Each emulator is hidden on its own, and no Accessibility or Automation permission is needed. Set `reflect.android.emulatorWindow` to `leave` to keep the window. On Windows and Linux the window is left alone. Emulators started without a window (`-no-window`) are not touched.
 
 Tested with an Android Studio emulator (API 37, arm64) on macOS.
