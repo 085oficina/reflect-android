@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AvdTool, EMULATOR_LAUNCH_ARGS } from '../../src/emulator/AvdTool';
 
@@ -18,13 +19,13 @@ describe('AvdTool', () => {
   it('lists the installed AVDs with the emulator next to adb in the SDK', async () => {
     const { tool, execFile } = setup('INFO    | Storing crashdata\r\nPixel_4\r\n\r\nTablet_API_35\n');
     expect(await tool.list()).toEqual(['Pixel_4', 'Tablet_API_35']);
-    expect(execFile).toHaveBeenCalledWith('/sdk/emulator/emulator', ['-list-avds'], { timeout: 5_000 }, expect.any(Function));
+    expect(execFile).toHaveBeenCalledWith(join('/sdk', 'emulator', 'emulator'), ['-list-avds'], { timeout: 5_000 }, expect.any(Function));
   });
 
   it('starts an AVD without a window', async () => {
     const { tool, spawn } = setup();
     await tool.launch('Pixel_4');
-    expect(spawn).toHaveBeenCalledWith('/sdk/emulator/emulator', ['-avd', 'Pixel_4', ...EMULATOR_LAUNCH_ARGS]);
+    expect(spawn).toHaveBeenCalledWith(join('/sdk', 'emulator', 'emulator'), ['-avd', 'Pixel_4', ...EMULATOR_LAUNCH_ARGS]);
     expect(EMULATOR_LAUNCH_ARGS).toContain('-no-window');
   });
 

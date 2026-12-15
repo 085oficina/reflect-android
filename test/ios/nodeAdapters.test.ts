@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { assertExecutable, dropStagingFiles, pathExists, simctlFiles, spawnHelper } from '../../src/ios/nodeAdapters';
 
 describe('nodeAdapters', () => {
-  it('accepts an executable file and restores the exec bit of a file that lost it', async () => {
+  it.skipIf(process.platform === 'win32')('accepts an executable file and restores the exec bit of a file that lost it', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'reflect-ios-'));
     const file = join(directory, 'helper');
     await writeFile(file, '#!/bin/sh\n');

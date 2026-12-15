@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
+import { join } from 'node:path';
 import { DropStaging } from '../../src/mirror/DropStaging';
+
+const p = (path: string): string => join(path);
 
 const setup = () => {
   const fs = {
@@ -18,11 +21,11 @@ describe('DropStaging', () => {
       { name: 'a.png', data: new Uint8Array([1]) },
       { name: 'b.mov', data: new Uint8Array([2]) },
     ]);
-    expect(fs.mkdir).toHaveBeenCalledWith('/tmp/reflect-drops/uuid-1');
-    expect(fs.writeFile).toHaveBeenCalledWith('/tmp/reflect-drops/uuid-1/0/a.png', new Uint8Array([1]));
+    expect(fs.mkdir).toHaveBeenCalledWith(p('/tmp/reflect-drops/uuid-1'));
+    expect(fs.writeFile).toHaveBeenCalledWith(p('/tmp/reflect-drops/uuid-1/0/a.png'), new Uint8Array([1]));
     expect(staged.files).toEqual([
-      { name: 'a.png', path: '/tmp/reflect-drops/uuid-1/0/a.png' },
-      { name: 'b.mov', path: '/tmp/reflect-drops/uuid-1/1/b.mov' },
+      { name: 'a.png', path: p('/tmp/reflect-drops/uuid-1/0/a.png') },
+      { name: 'b.mov', path: p('/tmp/reflect-drops/uuid-1/1/b.mov') },
     ]);
   });
 
@@ -32,15 +35,15 @@ describe('DropStaging', () => {
       { name: 'a.png', data: new Uint8Array([1]) },
       { name: 'a.png', data: new Uint8Array([2]) },
     ]);
-    expect(fs.mkdir).toHaveBeenCalledWith('/tmp/reflect-drops/uuid-1/0');
-    expect(fs.mkdir).toHaveBeenCalledWith('/tmp/reflect-drops/uuid-1/1');
-    expect(staged.files.map(({ path }) => path)).toEqual(['/tmp/reflect-drops/uuid-1/0/a.png', '/tmp/reflect-drops/uuid-1/1/a.png']);
+    expect(fs.mkdir).toHaveBeenCalledWith(p('/tmp/reflect-drops/uuid-1/0'));
+    expect(fs.mkdir).toHaveBeenCalledWith(p('/tmp/reflect-drops/uuid-1/1'));
+    expect(staged.files.map(({ path }) => path)).toEqual([p('/tmp/reflect-drops/uuid-1/0/a.png'), p('/tmp/reflect-drops/uuid-1/1/a.png')]);
   });
 
   it('strips directories from dropped names so nothing escapes the drop folder', async () => {
     const { fs, staging } = setup();
     const staged = await staging.stage([{ name: '../../evil.png', data: new Uint8Array([1]) }]);
-    expect(fs.writeFile).toHaveBeenCalledWith('/tmp/reflect-drops/uuid-1/0/evil.png', expect.anything());
+    expect(fs.writeFile).toHaveBeenCalledWith(p('/tmp/reflect-drops/uuid-1/0/evil.png'), expect.anything());
     expect(staged.files[0]?.name).toBe('evil.png');
   });
 
@@ -48,7 +51,7 @@ describe('DropStaging', () => {
     const { fs, staging } = setup();
     const staged = await staging.stage([{ name: 'a.png', data: new Uint8Array([1]) }]);
     await staged.release();
-    expect(fs.rm).toHaveBeenCalledWith('/tmp/reflect-drops/uuid-1');
+    expect(fs.rm).toHaveBeenCalledWith(p('/tmp/reflect-drops/uuid-1'));
   });
 
   it('touches nothing for an empty drop', async () => {
@@ -64,7 +67,7 @@ describe('DropStaging', () => {
     const { fs, staging } = setup();
     fs.writeFile.mockRejectedValueOnce(new Error('disk full'));
     await expect(staging.stage([{ name: 'a.png', data: new Uint8Array([1]) }])).rejects.toThrow('disk full');
-    expect(fs.rm).toHaveBeenCalledWith('/tmp/reflect-drops/uuid-1');
+    expect(fs.rm).toHaveBeenCalledWith(p('/tmp/reflect-drops/uuid-1'));
   });
 
   it('still reports the write failure when the cleanup also fails', async () => {

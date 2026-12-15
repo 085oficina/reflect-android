@@ -28,7 +28,7 @@ const io = vi.hoisted(() => ({
   }),
   emulatorConsole: (args: string[]): string =>
     args.includes('windowtype') ? 'windowtype=qtwindow\r\nOK\r\n' : args.includes('name') ? 'Pixel_4\r\nOK\r\n' : '/avd/running/pid_47899.ini\r\nOK\r\n',
-  androidTools: (file: string, args: string[]): string | undefined => (file.endsWith('emulator') ? io.avdList : args.includes('getprop') ? '1\n' : undefined),
+  androidTools: (file: string, args: string[]): string | undefined => (/emulator(\.exe)?$/.test(file) ? io.avdList : args.includes('getprop') ? '1\n' : undefined),
   avdList: '',
   spawn: vi.fn((_file: string, _args: string[], _options: unknown) => {
     const child = Object.assign(new EventEmitter(), { unref: vi.fn() });
@@ -616,7 +616,7 @@ describe('extension', () => {
     expect(commands.executeCommand).toHaveBeenCalledWith('reflect.startEmulator', 'avd:Pixel_4');
     commands.executeCommand.mockClear();
     await commands.registered.get('reflect.startEmulator')?.('avd:Pixel_4');
-    expect(io.spawn).toHaveBeenCalledWith(expect.stringMatching(/emulator$/), ['-avd', 'Pixel_4', '-no-window', '-no-boot-anim', '-no-audio'], { detached: true, stdio: 'ignore' });
+    expect(io.spawn).toHaveBeenCalledWith(expect.stringMatching(/emulator(\.exe)?$/), ['-avd', 'Pixel_4', '-no-window', '-no-boot-anim', '-no-audio'], { detached: true, stdio: 'ignore' });
     expect(window.withProgress).toHaveBeenCalledWith(expect.objectContaining({ title: 'Reflect: Starting Pixel 4…' }), expect.any(Function));
     expect(commands.executeCommand).toHaveBeenCalledWith('reflect.openDevice', 'emulator-5554');
   }, 10_000);
