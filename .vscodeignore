@@ -26,3 +26,4 @@ docs/superpowers/**
 !assets/ios-helper/**
 assets/demo-android.gif
 assets/demo-ios.gif
+.claude/**
