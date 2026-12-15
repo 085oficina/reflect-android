@@ -197,6 +197,8 @@ Contributions are very welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) f
 
 Found a security issue? Please follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
 
+Questions, ideas or a setup to show off? Join the conversation in the [085 Discussions](https://github.com/085oficina/.github/discussions/2).
+
 ## ☕ Support the project
 
 Reflect is free and open source. If it saves you time, you can support its development:
