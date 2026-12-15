@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- The **Show Device Frame** toolbar button has its own icon, so it no longer looks like **Open Device**.
+- **Open Device** at the top of the Device view now shows a swap icon, so it no longer looks like the **Show Device Frame** toolbar button.
 
 ## [0.3.0] - 2026-12-15
 

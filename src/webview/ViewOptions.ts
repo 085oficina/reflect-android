@@ -51,7 +51,7 @@ export class ViewOptions implements Disposable {
     const group = document.createElement('div');
     group.className = 'toolbar__group';
     group.append(
-      this.createButton('layout-centered', 'Show Device Frame', (state) => state.frame, (state) => ({ ...state, frame: !state.frame })),
+      this.createButton('device-mobile', 'Show Device Frame', (state) => state.frame, (state) => ({ ...state, frame: !state.frame })),
       this.createButton('zoom-in', 'Actual Size (1:1)', (state) => state.zoom === 'actual', (state) => ({ ...state, zoom: state.zoom === 'actual' ? 'fit' : 'actual' })),
     );
     toolbar.insertBefore(group, toolbar.querySelector('.toolbar__timer'));

@@ -74,7 +74,7 @@
         "command": "reflect.openDevice",
         "title": "Open Device",
         "category": "Reflect",
-        "icon": "$(device-mobile)"
+        "icon": "$(arrow-swap)"
       },
       {
         "command": "reflect.openDeviceInEditor",
