@@ -143,4 +143,19 @@ describe('MirrorManager', () => {
     manager.dispose();
     expect(created.map((controller) => controller.disposed)).toEqual([1, 1]);
   });
+  it('closes the latest mirror and returns its device', () => {
+    const { manager, created } = setup();
+    manager.open(device({ id: 'A' }), 'editor');
+    manager.open(device({ id: 'B' }), 'secondarySidebar');
+    expect(manager.current?.id).toBe('B');
+    expect(manager.close()?.id).toBe('B');
+    expect(created.map((controller) => controller.disposed)).toEqual([0, 1]);
+    expect(manager.current?.id).toBe('A');
+  });
+
+  it('closes nothing when no mirror is open', () => {
+    const { manager } = setup();
+    expect(manager.current).toBeUndefined();
+    expect(manager.close()).toBeUndefined();
+  });
 });

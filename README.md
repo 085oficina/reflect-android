@@ -33,7 +33,7 @@ Under the hood Reflect uses the [scrcpy](https://github.com/Genymobile/scrcpy) p
   <img src="assets/demo-android.gif" width="900" alt="Reflect mirroring a Galaxy phone in VS Code: text typed on the Mac keyboard, a task checked with the mouse, and a title edited in the code showing up on the phone through Fast Refresh">
 </p>
 
-- **Lives in the Secondary Side Bar**, right next to your code. Move it to an editor tab and back with one click (**Move to Editor Tab** / **Move to Side Bar**).
+- **Lives in the Secondary Side Bar**, right next to your code. Move it to an editor tab and back with one click (**Move to Editor Tab** / **Move to Side Bar**). **Close Device** (the X at the top of the Device view) ends the mirror and leaves the device running.
 - **Live mirroring** of a USB-connected device with correct aspect ratio and low latency.
 - **Touch and drag** with the mouse and **scroll** with the wheel or trackpad.
 - **Pinch to zoom** with a two-finger trackpad pinch, <kbd>Option</kbd>/<kbd>Alt</kbd> + scroll, or <kbd>Option</kbd>/<kbd>Alt</kbd> + drag.
@@ -76,7 +76,7 @@ Below the mirror, a single **Tools** panel groups everything about the device an
 
 Emulators from Android Studio (or started with the `emulator` command) are regular `adb` devices, so everything above works on them: mirroring, control, screenshots and recordings, and every Tools tab. Running emulators show up under **Android Emulators** in the empty Device view and in the device picker; press **Bring to Reflect** to mirror one.
 
-Emulators you have installed but not running are listed there too, with a **Boot** button (also **Reflect: Start Android Emulator** in the Command Palette). Reflect starts the emulator without a window, waits for Android to finish booting and opens the mirror. Emulators started this way have no window to show, so stop them with `adb -s <serial> emu kill` (for example `adb -s emulator-5554 emu kill`).
+Emulators you have installed but not running are listed there too, with a **Boot** button (also **Reflect: Start Android Emulator** in the Command Palette). Reflect starts the emulator without a window, waits for Android to finish booting and opens the mirror. Emulators started this way have no window to show, so stop them with **Shut Down Device** at the top of the Device view (also **Reflect: Shut Down Device**), which closes the mirror and turns the emulator off.
 
 **The emulator window.** On macOS, bringing an emulator into Reflect hides its window, so the device lives only in your editor. The emulator keeps running (it is hidden like any app with <kbd>Cmd</kbd>+<kbd>H</kbd>, and its Dock icon stays). When the mirror closes, the emulator's row in the empty Device view has a **Show Window** button that brings the window back; clicking the emulator in the Dock works too. Each emulator is hidden on its own, and no Accessibility or Automation permission is needed. Set `reflect.android.emulatorWindow` to `leave` to keep the window. On Windows and Linux the window is left alone. Emulators started without a window (`-no-window`) are not touched.
 
@@ -102,7 +102,7 @@ On a Mac, Reflect also mirrors the iOS Simulators you already have in Xcode, in 
 - Tools: Component inspector, Network and Storage for React Native apps in development mode.
 - Closing and booting a simulator from the terminal is picked up within a couple of seconds: the mirror shows **Disconnected** and returns by itself when the simulator boots again.
 
-**The Simulator app window.** When you bring a simulator into Reflect, the Simulator app quits so the device lives only in your editor. The simulator itself keeps running: Reflect first turns on Simulator's `DetachOnAppQuit` preference, which makes quitting the app leave booted devices running. Change this with `reflect.ios.simulatorWindow`: `quit` (default), `hide` (hides the whole app, so **all** its windows) or `leave`. **Show in Simulator** in the empty Device view (also **Reflect: Show in Simulator**) opens the app again.
+**The Simulator app window.** When you bring a simulator into Reflect, the Simulator app quits so the device lives only in your editor. The simulator itself keeps running: Reflect first turns on Simulator's `DetachOnAppQuit` preference, which makes quitting the app leave booted devices running. Change this with `reflect.ios.simulatorWindow`: `quit` (default), `hide` (hides the whole app, so **all** its windows) or `leave`. **Show in Simulator** in the empty Device view (also **Reflect: Show in Simulator**) opens the app again. **Shut Down Device** at the top of the Device view closes the mirror and shuts the simulator down.
 
 Android devices and iOS Simulators can be connected at the same time. When you have several, the device picker lists both.
 

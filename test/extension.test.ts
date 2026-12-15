@@ -172,7 +172,9 @@ describe('extension', () => {
     expect(commands.registered.has('reflect.bootSimulator')).toBe(true);
     expect(commands.registered.has('reflect.showInSimulator')).toBe(true);
     expect(commands.registered.has('reflect.showDeviceWindow')).toBe(true);
-    expect(context.subscriptions).toHaveLength(59);
+    expect(commands.registered.has('reflect.closeDevice')).toBe(true);
+    expect(commands.registered.has('reflect.shutDownDevice')).toBe(true);
+    expect(context.subscriptions).toHaveLength(63);
   });
 
   it('mirrors in the secondary side bar by default', async () => {

@@ -6,6 +6,8 @@ export const CommandIds = {
   startEmulator: 'reflect.startEmulator',
   showInSimulator: 'reflect.showInSimulator',
   showDeviceWindow: 'reflect.showDeviceWindow',
+  closeDevice: 'reflect.closeDevice',
+  shutDownDevice: 'reflect.shutDownDevice',
   moveToEditor: 'reflect.moveToEditor',
   moveToSidebar: 'reflect.moveToSidebar',
   refreshDeviceInfo: 'reflect.refreshDeviceInfo',

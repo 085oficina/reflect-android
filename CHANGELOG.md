@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Close Device** button at the top of the Device view: ends the mirror and leaves the device running.
+- **Shut Down Device** button for the iOS Simulator and the Android emulator: closes the mirror and turns the device off (`simctl shutdown` / `adb emu kill`).
+
+### Changed
+
+- The **Show Device Frame** toolbar button has its own icon, so it no longer looks like **Open Device**.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
