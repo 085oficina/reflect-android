@@ -172,7 +172,9 @@ describe('extension', () => {
     expect(commands.registered.has('reflect.bootSimulator')).toBe(true);
     expect(commands.registered.has('reflect.showInSimulator')).toBe(true);
     expect(commands.registered.has('reflect.showDeviceWindow')).toBe(true);
-    expect(context.subscriptions).toHaveLength(59);
+    expect(commands.registered.has('reflect.closeDevice')).toBe(true);
+    expect(commands.registered.has('reflect.shutDownDevice')).toBe(true);
+    expect(context.subscriptions).toHaveLength(63);
   });
 
   it('mirrors in the secondary side bar by default', async () => {
@@ -181,7 +183,7 @@ describe('extension', () => {
     await openDevice();
     expect(commands.executeCommand).toHaveBeenCalledWith('reflect.deviceView.focus');
     expect(window.panels).toEqual([]);
-    expect(view.webview.posted).toContainEqual({ deviceId: 'R5CX123', message: { type: 'session-state', state: 'streaming', deviceName: 'SM F741B' } });
+    await vi.waitFor(() => expect(view.webview.posted).toContainEqual({ deviceId: 'R5CX123', message: { type: 'session-state', state: 'streaming', deviceName: 'SM F741B' } }));
   });
 
   it('sends the platform device frame when the mirror webview is ready', async () => {

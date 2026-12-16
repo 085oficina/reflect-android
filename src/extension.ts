@@ -41,6 +41,7 @@ import { BootDeviceCommand } from './commands/BootDeviceCommand';
 import { BootSimulatorCommand } from './commands/BootSimulatorCommand';
 import { StartEmulatorCommand } from './commands/StartEmulatorCommand';
 import { ShowInSimulatorCommand } from './commands/ShowInSimulatorCommand';
+import { CloseDeviceCommand, ShutDownDeviceCommand } from './commands/CloseDeviceCommands';
 import { ShowDeviceWindowCommand } from './commands/ShowDeviceWindowCommand';
 import { OpenDeviceCommand } from './commands/OpenDeviceCommand';
 import { RefreshDeviceInfoCommand } from './commands/RefreshDeviceInfoCommand';
@@ -338,6 +339,7 @@ export function activate(context: vscode.ExtensionContext): void {
         mirrorServices,
       ),
   );
+  const setMirroredKindContext = (): void => void vscode.commands.executeCommand('setContext', 'reflect.mirroredKind', mirrors.current?.kind ?? '');
   const picker = new QuickPickDevicePicker();
   const selection = new DeviceSelectionService(discovery, picker);
 
@@ -367,6 +369,8 @@ export function activate(context: vscode.ExtensionContext): void {
     mirrors.onDidClose(() => activeDevice.setMirroredDevice(undefined)),
     mirrors.onDidOpen((device) => activeDevice.setMirroredDevice(device)),
     mirrors.onDidClose(() => inspectController.cancel()),
+    mirrors.onDidOpen(setMirroredKindContext),
+    mirrors.onDidClose(setMirroredKindContext),
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (event.affectsConfiguration('reflect.privacy')) {
         deviceTab.refresh();
@@ -409,6 +413,8 @@ export function activate(context: vscode.ExtensionContext): void {
       async (commandId, deviceId) => void (await vscode.commands.executeCommand(commandId, deviceId)),
     ),
     new ShowInSimulatorCommand(simulatorWindow, errors),
+    new CloseDeviceCommand(mirrors),
+    new ShutDownDeviceCommand(mirrors, simctl, emulatorConsole, errors),
     new ShowDeviceWindowCommand(emulatorWindows, errors),
     new RefreshDeviceInfoCommand(deviceTab),
     new InspectCommand(inspectController, () => mirrors.hasOpenMirror, () => Promise.resolve(vscode.commands.executeCommand(CommandIds.openDevice))),

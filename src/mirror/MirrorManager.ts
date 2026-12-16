@@ -56,6 +56,16 @@ export class MirrorManager implements IDisposable {
     return this.controllers.size > 0;
   }
 
+  get current(): Device | undefined {
+    return this.latest()?.controller.device;
+  }
+
+  close(): Device | undefined {
+    const latest = this.latest();
+    latest?.controller.dispose();
+    return latest?.controller.device;
+  }
+
   private latest(): OpenMirror | undefined {
     return [...this.controllers.values()].at(-1);
   }

@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-15
+
+### Added
+
+- **Close Device** button at the top of the Device view: ends the mirror and leaves the device running.
+- **Shut Down Device** button for the iOS Simulator and the Android emulator: closes the mirror and turns the device off (`simctl shutdown` / `adb emu kill`).
+
+### Changed
+
+- **Open Device** at the top of the Device view now shows a swap icon, so it no longer looks like the **Show Device Frame** toolbar button.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
@@ -98,7 +109,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Automatic `adb` discovery with the `reflect.adbPath` setting.
 - Clear errors for missing `adb`, unauthorized or offline devices and mirroring failures.
 
-[Unreleased]: https://github.com/085oficina/reflect-android/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/085oficina/reflect-android/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/085oficina/reflect-android/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/085oficina/reflect-android/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/compare/v0.1.0...v0.1.1
