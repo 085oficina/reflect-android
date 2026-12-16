@@ -12,13 +12,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/GabrielCordeiroBarrosoTeles/reflect-android.git"
+    "url": "https://github.com/085oficina/reflect-android.git"
   },
   "bugs": {
-    "url": "https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/issues"
+    "url": "https://github.com/085oficina/reflect-android/issues"
   },
-  "homepage": "https://github.com/GabrielCordeiroBarrosoTeles/reflect-android#readme",
-  "qna": "https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/discussions",
+  "homepage": "https://github.com/085oficina/reflect-android#readme",
+  "qna": "https://github.com/085oficina/reflect-android/discussions",
   "sponsor": {
     "url": "https://github.com/sponsors/GabrielCordeiroBarrosoTeles"
   },

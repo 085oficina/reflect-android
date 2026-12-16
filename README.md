@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/actions/workflows/ci.yml"><img src="https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/releases/latest"><img src="https://img.shields.io/github/v/release/GabrielCordeiroBarrosoTeles/reflect-android?label=release" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/GabrielCordeiroBarrosoTeles/reflect-android" alt="License"></a>
-  <a href="https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/stargazers"><img src="https://img.shields.io/github/stars/GabrielCordeiroBarrosoTeles/reflect-android" alt="GitHub stars"></a>
+  <a href="https://github.com/085oficina/reflect-android/actions/workflows/ci.yml"><img src="https://github.com/085oficina/reflect-android/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/085oficina/reflect-android/releases/latest"><img src="https://img.shields.io/github/v/release/085oficina/reflect-android?label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/085oficina/reflect-android" alt="License"></a>
+  <a href="https://github.com/085oficina/reflect-android/stargazers"><img src="https://img.shields.io/github/stars/085oficina/reflect-android" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
