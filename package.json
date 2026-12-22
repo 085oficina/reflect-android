@@ -283,8 +283,7 @@
             "graphite",
             "slate",
             "moss",
-            "clay",
-            "paper"
+            "clay"
           ],
           "enumDescriptions": [
             "The editor background.",
@@ -292,8 +291,7 @@
             "Neutral dark grey.",
             "Dark blue-grey.",
             "Dark olive green.",
-            "Dark warm brown.",
-            "Light warm paper."
+            "Dark warm brown."
           ],
           "default": "none",
           "markdownDescription": "Solid surface behind the mirrored device, with a soft shadow under it. Also available from the **Background** button in the device toolbar, with a live preview."

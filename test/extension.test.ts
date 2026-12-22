@@ -658,10 +658,10 @@ describe('extension', () => {
 
     panel.dispose();
     workspace.changeConfiguration('reflect.location');
-    workspace.configuration.set('reflect.background', 'paper');
+    workspace.configuration.set('reflect.background', 'moss');
     workspace.changeConfiguration('reflect.background');
     expect(backgrounds(panel.webview.posted)).toEqual(['carbon', 'clay', 'clay']);
-    expect(backgrounds(sidebar.webview.posted)).toEqual(['carbon', 'clay', 'clay', 'paper']);
+    expect(backgrounds(sidebar.webview.posted)).toEqual(['carbon', 'clay', 'clay', 'moss']);
   });
 
   it('opens a mirror panel for the selected device and closes it cleanly', async () => {

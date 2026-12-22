@@ -63,7 +63,6 @@ describe('PickBackgroundCommand', () => {
       ['Slate', 'current'],
       ['Moss', undefined],
       ['Clay', undefined],
-      ['Paper', undefined],
     ]);
     expect(pick.activeItems.map((item) => item.background)).toEqual(['slate']);
   });
@@ -73,11 +72,11 @@ describe('PickBackgroundCommand', () => {
     const done = command.execute();
     pick.move('clay');
     pick.active.fire([]);
-    pick.move('paper');
+    pick.move('moss');
     pick.accept.fire();
     await done;
-    expect(backgrounds.preview.mock.calls).toEqual([['clay'], ['paper']]);
-    expect(backgrounds.save).toHaveBeenCalledWith('paper');
+    expect(backgrounds.preview.mock.calls).toEqual([['clay'], ['moss']]);
+    expect(backgrounds.save).toHaveBeenCalledWith('moss');
     expect(backgrounds.restore).not.toHaveBeenCalled();
     expect(pick.disposed).toBe(true);
   });

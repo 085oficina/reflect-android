@@ -11,6 +11,6 @@ describe('background', () => {
   });
 
   it('labels every gradient', () => {
-    expect(BACKGROUNDS.map((background) => BACKGROUND_LABELS[background])).toEqual(['None', 'Carbon', 'Graphite', 'Slate', 'Moss', 'Clay', 'Paper']);
+    expect(BACKGROUNDS.map((background) => BACKGROUND_LABELS[background])).toEqual(['None', 'Carbon', 'Graphite', 'Slate', 'Moss', 'Clay']);
   });
 });

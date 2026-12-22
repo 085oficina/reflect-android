@@ -1,5 +1,5 @@
 /** Solid surfaces that can sit behind the mirrored device. `none` keeps the editor background. */
-export const BACKGROUNDS = ['none', 'carbon', 'graphite', 'slate', 'moss', 'clay', 'paper'] as const;
+export const BACKGROUNDS = ['none', 'carbon', 'graphite', 'slate', 'moss', 'clay'] as const;
 
 export type Background = (typeof BACKGROUNDS)[number];
 
@@ -10,7 +10,6 @@ export const BACKGROUND_LABELS: Readonly<Record<Background, string>> = {
   slate: 'Slate',
   moss: 'Moss',
   clay: 'Clay',
-  paper: 'Paper',
 };
 
 export const DEFAULT_BACKGROUND: Background = 'none';

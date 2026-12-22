@@ -50,14 +50,14 @@ describe('MirrorBackground', () => {
     const panel = new FakeChannel();
     background.attach(sidebar);
     const panelAttachment = background.attach(panel);
-    set('paper');
+    set('moss');
     changes.fire();
     panelAttachment.dispose();
     set('graphite');
     changes.fire();
     panel.messages.fire({ type: 'ready' });
-    expect(painted(sidebar)).toEqual(['paper', 'graphite']);
-    expect(painted(panel)).toEqual(['paper']);
+    expect(painted(sidebar)).toEqual(['moss', 'graphite']);
+    expect(painted(panel)).toEqual(['moss']);
   });
 
   it('previews without saving, restores the saved one and saves through the setting', async () => {

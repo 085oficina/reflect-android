@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Background:** a solid surface behind the device (Carbon, Graphite, Slate, Moss, Clay or Paper) with a soft studio shadow. Pick it from the new **Background** button in the device toolbar (live preview, Enter saves, Esc goes back), with **Reflect: Choose Background** or the `reflect.background` setting.
+- **Background:** a solid surface behind the device (Carbon, Graphite, Slate, Moss or Clay) with a soft studio shadow. Pick it from the new **Background** button in the device toolbar (live preview, Enter saves, Esc goes back), with **Reflect: Choose Background** or the `reflect.background` setting.
 - **Phone frames by model:** Reflect recognizes Galaxy S Ultra (S22 to S25), Galaxy S, Z Flip, Galaxy A and Pixel 6 to 9 phones and draws their corners and bezels. Other phones keep the generic frame.
 
 ### Changed

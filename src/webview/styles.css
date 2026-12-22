@@ -133,16 +133,11 @@ body {
   background: #3b2f2a;
 }
 
-.stage[data-background='paper'] {
-  --reflect-stage-shadow: rgb(40 32 20 / 22%);
-  --vscode-foreground: #2b2a27;
-  --vscode-descriptionForeground: #6b675f;
-  background: #e8e4db;
-}
 
 .stage:is([data-background='carbon'], [data-background='graphite'], [data-background='slate'], [data-background='moss'], [data-background='clay']) {
   --vscode-foreground: #e6e6e6;
   --vscode-descriptionForeground: #a9a9a9;
+  color: var(--vscode-foreground);
 }
 
 .stage:not([data-background='none']):not(.stage--framed) .screen {
