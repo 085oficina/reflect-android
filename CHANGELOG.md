@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-22
+
+### Fixed
+
+- **Close Device** and **Shut Down Device** are back at the top of the Device view, and **Open Device** has its swap icon again. Version 0.4.0 was built without the 0.3.1 changes and left them out.
+
 ## [0.4.0] - 2026-12-22
 
 ### Added
@@ -127,7 +133,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Automatic `adb` discovery with the `reflect.adbPath` setting.
 - Clear errors for missing `adb`, unauthorized or offline devices and mirroring failures.
 
-[Unreleased]: https://github.com/085oficina/reflect-android/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/085oficina/reflect-android/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/085oficina/reflect-android/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/085oficina/reflect-android/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/085oficina/reflect-android/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/085oficina/reflect-android/compare/v0.2.0...v0.3.0
