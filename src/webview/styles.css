@@ -111,6 +111,36 @@ body {
   padding: 28px;
 }
 
+/* Gradients behind the device (reflect.background). Dark on purpose: the idle text and the
+   device bezel stay readable on every theme. */
+.stage[data-background='midnight'] {
+  background: radial-gradient(120% 70% at 50% 0%, #1f2d5c 0%, #0e1226 55%, #07080f 100%);
+}
+
+.stage[data-background='graphite'] {
+  background: linear-gradient(160deg, #2c2f36 0%, #17191d 100%);
+}
+
+.stage[data-background='aurora'] {
+  background:
+    radial-gradient(70% 50% at 15% 10%, rgba(52, 211, 153, 0.32), transparent 70%),
+    radial-gradient(70% 55% at 90% 95%, rgba(99, 102, 241, 0.38), transparent 70%),
+    #0b0f17;
+}
+
+.stage[data-background='ocean'] {
+  background: linear-gradient(180deg, #0c4a6e 0%, #0a2540 55%, #061324 100%);
+}
+
+.stage[data-background='sunset'] {
+  background: linear-gradient(170deg, #2e1a47 0%, #6b2a52 50%, #c2603f 100%);
+}
+
+.stage:not([data-background='none']) {
+  --vscode-foreground: #e6e6e6;
+  --vscode-descriptionForeground: #b4b4b4;
+}
+
 .stage--framed {
   --reflect-bezel-fill:
     0 0 0 var(--reflect-frame-bezel-width, 10px) var(--reflect-frame-bezel),

@@ -15,6 +15,7 @@ import { StatusOverlay, type OverlayAction } from './StatusOverlay';
 import { Toolbar } from './Toolbar';
 import './types';
 import { VideoRenderer } from './VideoRenderer';
+import { StageBackground } from './StageBackground';
 import { ViewOptions } from './ViewOptions';
 
 const FRAME_REPORT_DELAY_MS = 3000;
@@ -76,6 +77,7 @@ const bootstrap = async (): Promise<void> => {
   const toolbarRoot = queryElement<HTMLElement>('.toolbar');
   const toolbar = new Toolbar(toolbarRoot, (id) => vscode.postMessage({ type: 'action', id }));
   const viewOptions = new ViewOptions(toolbarRoot, queryElement<HTMLElement>('.stage'), canvas, vscode);
+  const stageBackground = new StageBackground(toolbarRoot, queryElement<HTMLElement>('.stage'), () => vscode.postMessage({ type: 'pick-background' }));
   const dropTarget = new DropTarget(
     queryElement<HTMLElement>('.stage'),
     (uris, files, oversized) => vscode.postMessage({ type: 'drop-files', uris, files, oversized }),
@@ -110,6 +112,7 @@ const bootstrap = async (): Promise<void> => {
     'device-frame': ({ frame }) => viewOptions.setFrame(frame),
     'device-list': ({ devices }) => overlay.setDevices(devices),
     'simulator-hidden': ({ hidden }) => overlay.setSimulatorHidden(hidden),
+    background: ({ background }) => stageBackground.set(background),
     idle: () => {
       viewOptions.resetFrame();
       overlay.showIdle();

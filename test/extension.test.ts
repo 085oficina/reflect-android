@@ -172,7 +172,8 @@ describe('extension', () => {
     expect(commands.registered.has('reflect.bootSimulator')).toBe(true);
     expect(commands.registered.has('reflect.showInSimulator')).toBe(true);
     expect(commands.registered.has('reflect.showDeviceWindow')).toBe(true);
-    expect(context.subscriptions).toHaveLength(59);
+    expect(commands.registered.has('reflect.pickBackground')).toBe(true);
+    expect(context.subscriptions).toHaveLength(62);
   });
 
   it('mirrors in the secondary side bar by default', async () => {
@@ -630,6 +631,37 @@ describe('extension', () => {
     activate((await createContext()) as unknown as vscode.ExtensionContext);
     await flushPromises();
     expect(io.execFile).toHaveBeenCalledWith(adb, ['start-server'], { timeout: 15_000 }, expect.any(Function));
+  });
+
+  it('paints the sidebar and editor mirrors with the background gradient and saves the one picked', async () => {
+    await setup();
+    workspace.configuration.set('reflect.background', 'midnight');
+    const sidebar = resolveSidebar();
+    const backgrounds = (posted: readonly unknown[]) =>
+      posted.map((envelope) => (envelope as { message: { type: string; background?: string } }).message).filter((message) => message.type === 'background').map((message) => message.background);
+    sidebar.webview.received.fire({ deviceId: undefined, message: { type: 'ready' } });
+    expect(backgrounds(sidebar.webview.posted)).toEqual(['midnight']);
+    await openDevice('reflect.openDeviceInEditor');
+    const panel = window.panels[0]!;
+    panel.webview.received.fire({ deviceId: undefined, message: { type: 'ready' } });
+    expect(backgrounds(panel.webview.posted)).toEqual(['midnight']);
+
+    panel.webview.received.fire({ deviceId: undefined, message: { type: 'pick-background' } });
+    expect(commands.executeCommand).toHaveBeenCalledWith('reflect.pickBackground');
+    const picked = commands.registered.get('reflect.pickBackground')?.() as Promise<void>;
+    const pick = window.quickPicks[0] as unknown as { activate(match: (item: { background: string }) => boolean): void; accept(): void };
+    pick.activate((item) => item.background === 'ocean');
+    pick.accept();
+    await picked;
+    expect(workspace.configuration.get('reflect.background')).toBe('ocean');
+    expect(backgrounds(sidebar.webview.posted)).toEqual(['midnight', 'ocean', 'ocean']);
+
+    panel.dispose();
+    workspace.changeConfiguration('reflect.location');
+    workspace.configuration.set('reflect.background', 'sunset');
+    workspace.changeConfiguration('reflect.background');
+    expect(backgrounds(panel.webview.posted)).toEqual(['midnight', 'ocean', 'ocean']);
+    expect(backgrounds(sidebar.webview.posted)).toEqual(['midnight', 'ocean', 'ocean', 'sunset']);
   });
 
   it('opens a mirror panel for the selected device and closes it cleanly', async () => {

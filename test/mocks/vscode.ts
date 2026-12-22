@@ -106,6 +106,42 @@ export const ViewColumn = { Active: -1, Beside: -2, One: 1 } as const;
 
 export const ProgressLocation = { SourceControl: 1, Window: 10, Notification: 15 } as const;
 
+export const ConfigurationTarget = { Global: 1, Workspace: 2, WorkspaceFolder: 3 } as const;
+
+/** Minimal `vscode.QuickPick`: tests drive it through `activate`, `accept` and `hide`. */
+export class FakeQuickPick<T> {
+  title: string | undefined;
+  placeholder: string | undefined;
+  items: readonly T[] = [];
+  activeItems: readonly T[] = [];
+  shown = false;
+  private readonly activeEmitter = new EventEmitter<readonly T[]>();
+  private readonly acceptEmitter = new EventEmitter<void>();
+  private readonly hideEmitter = new EventEmitter<void>();
+  readonly onDidChangeActive = this.activeEmitter.event;
+  readonly onDidAccept = this.acceptEmitter.event;
+  readonly onDidHide = this.hideEmitter.event;
+
+  show(): void {
+    this.shown = true;
+  }
+
+  hide(): void {
+    this.hideEmitter.fire();
+  }
+
+  activate(match: (item: T) => boolean): void {
+    this.activeItems = this.items.filter(match);
+    this.activeEmitter.fire(this.activeItems);
+  }
+
+  accept(): void {
+    this.acceptEmitter.fire();
+  }
+
+  dispose(): void {}
+}
+
 export class FakeStatusBarItem {
   text = '';
   tooltip: string | undefined;
@@ -266,6 +302,12 @@ export const window = {
     return { dispose: () => viewProviders.delete(id) };
   }),
   showQuickPick: vi.fn<(items: readonly unknown[], options?: unknown) => Promise<unknown>>(() => Promise.resolve(undefined)),
+  quickPicks: [] as FakeQuickPick<unknown>[],
+  createQuickPick: vi.fn(() => {
+    const pick = new FakeQuickPick<unknown>();
+    window.quickPicks.push(pick);
+    return pick;
+  }),
 };
 
 const registeredCommands = new Map<string, (...args: unknown[]) => unknown>();
@@ -290,6 +332,11 @@ export const workspace = {
   asRelativePath: vi.fn((target: string | Uri) => (typeof target === 'string' ? target : target.fsPath).replace(/^\/workspace\//, '')),
   getConfiguration: vi.fn((section: string) => ({
     get: <T>(key: string): T | undefined => configuration.get(`${section}.${key}`) as T | undefined,
+    update: vi.fn((key: string, value: unknown, _target?: number) => {
+      configuration.set(`${section}.${key}`, value);
+      workspace.changeConfiguration(`${section}.${key}`);
+      return Promise.resolve();
+    }),
   })),
 };
 
@@ -311,6 +358,7 @@ export const resetVscodeMock = (): void => {
   window.panels.length = 0;
   window.outputChannels.length = 0;
   window.treeViews.length = 0;
+  window.quickPicks.length = 0;
   registeredCommands.clear();
   viewProviders.clear();
   configuration.clear();

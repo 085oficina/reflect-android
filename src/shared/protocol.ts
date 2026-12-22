@@ -1,4 +1,5 @@
 import type { ActionId } from './actions';
+import type { Background } from './background';
 
 export type VideoDecoderPreference = 'hardware' | 'software';
 
@@ -67,6 +68,7 @@ export type HostToWebviewMessage =
   | { readonly type: 'idle' }
   | { readonly type: 'device-list'; readonly devices: readonly DeviceListItem[] }
   | { readonly type: 'simulator-hidden'; readonly hidden: boolean }
+  | { readonly type: 'background'; readonly background: Background }
   | { readonly type: 'capabilities'; readonly actions: readonly ActionId[]; readonly videoDecoder: VideoDecoderPreference; readonly acceptsDrops: boolean }
   | { readonly type: 'device-frame'; readonly frame: DeviceFrame }
   | { readonly type: 'toolbar-state'; readonly state: ToolbarState }
@@ -136,6 +138,7 @@ export type WebviewToHostMessage =
   | { readonly type: 'open-device'; readonly deviceId?: string }
   | { readonly type: 'boot-device'; readonly deviceId: string }
   | { readonly type: 'show-in-simulator' }
+  | { readonly type: 'pick-background' }
   | { readonly type: 'show-device-window'; readonly deviceId: string }
   | { readonly type: 'reconnect' }
   | { readonly type: 'inspect-at'; readonly x: number; readonly y: number }

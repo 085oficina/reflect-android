@@ -41,6 +41,7 @@ import { BootDeviceCommand } from './commands/BootDeviceCommand';
 import { BootSimulatorCommand } from './commands/BootSimulatorCommand';
 import { StartEmulatorCommand } from './commands/StartEmulatorCommand';
 import { ShowInSimulatorCommand } from './commands/ShowInSimulatorCommand';
+import { type BackgroundItem, PickBackgroundCommand } from './commands/PickBackgroundCommand';
 import { ShowDeviceWindowCommand } from './commands/ShowDeviceWindowCommand';
 import { OpenDeviceCommand } from './commands/OpenDeviceCommand';
 import { RefreshDeviceInfoCommand } from './commands/RefreshDeviceInfoCommand';
@@ -90,6 +91,7 @@ import { DropServices } from './mirror/DropServices';
 import { DropStaging } from './mirror/DropStaging';
 import { MirrorController } from './mirror/MirrorController';
 import { MirrorManager } from './mirror/MirrorManager';
+import { MirrorBackground } from './mirror/MirrorBackground';
 import { MirrorPanel } from './mirror/MirrorPanel';
 import { MIRROR_VIEW_ID, MirrorViewProvider } from './mirror/MirrorViewProvider';
 import { SidebarResume } from './mirror/SidebarResume';
@@ -327,8 +329,28 @@ export function activate(context: vscode.ExtensionContext): void {
     drops: new DropServices(vscode.window, vscode.Uri, new DropStaging(tmpdir(), randomUUID, dropStagingFiles)),
   };
   const sidebar = new MirrorViewProvider(context.extensionUri, discovery, simulatorWindow, emulatorWindows);
-  const createSurface = (device: Device, location: MirrorLocation): IMirrorSurface =>
-    location === 'editor' ? new MirrorPanel(device, context.extensionUri) : sidebar.claim(device);
+  const background = new MirrorBackground(
+    {
+      read: () => vscode.workspace.getConfiguration('reflect').get('background'),
+      write: async (value) => vscode.workspace.getConfiguration('reflect').update('background', value, vscode.ConfigurationTarget.Global),
+      onDidChange: (listener) =>
+        vscode.workspace.onDidChangeConfiguration((event) => {
+          if (event.affectsConfiguration('reflect.background')) {
+            listener();
+          }
+        }),
+    },
+    () => void vscode.commands.executeCommand(CommandIds.pickBackground),
+  );
+  const createSurface = (device: Device, location: MirrorLocation): IMirrorSurface => {
+    if (location !== 'editor') {
+      return sidebar.claim(device);
+    }
+    const panel = new MirrorPanel(device, context.extensionUri);
+    const painted = background.attach(panel.channel);
+    panel.onDidDispose(() => painted.dispose());
+    return panel;
+  };
   const mirrors = new MirrorManager(
     (device, location) =>
       new MirrorController(
@@ -362,6 +384,8 @@ export function activate(context: vscode.ExtensionContext): void {
     deviceInfoPoller,
     mirrors,
     sidebar,
+    background,
+    background.attach(sidebar.channel),
     new SidebarResume(mirrors, sidebar.onDidChangeVisibility),
     vscode.window.registerWebviewViewProvider(MIRROR_VIEW_ID, sidebar),
     mirrors.onDidClose(() => activeDevice.setMirroredDevice(undefined)),
@@ -409,6 +433,7 @@ export function activate(context: vscode.ExtensionContext): void {
       async (commandId, deviceId) => void (await vscode.commands.executeCommand(commandId, deviceId)),
     ),
     new ShowInSimulatorCommand(simulatorWindow, errors),
+    new PickBackgroundCommand(background, () => vscode.window.createQuickPick<BackgroundItem>()),
     new ShowDeviceWindowCommand(emulatorWindows, errors),
     new RefreshDeviceInfoCommand(deviceTab),
     new InspectCommand(inspectController, () => mirrors.hasOpenMirror, () => Promise.resolve(vscode.commands.executeCommand(CommandIds.openDevice))),

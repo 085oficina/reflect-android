@@ -246,6 +246,12 @@
         "title": "Show Device Window",
         "category": "Reflect",
         "icon": "$(link-external)"
+      },
+      {
+        "command": "reflect.pickBackground",
+        "title": "Choose Background",
+        "category": "Reflect",
+        "icon": "$(symbol-color)"
       }
     ],
     "configuration": {
@@ -268,6 +274,27 @@
           ],
           "default": "secondarySidebar",
           "markdownDescription": "Where **Reflect: Open Device** shows the mirrored screen."
+        },
+        "reflect.background": {
+          "type": "string",
+          "enum": [
+            "none",
+            "midnight",
+            "graphite",
+            "aurora",
+            "ocean",
+            "sunset"
+          ],
+          "enumDescriptions": [
+            "The editor background, no gradient.",
+            "Deep navy with a soft blue glow at the top.",
+            "Neutral dark grey.",
+            "Near black with green and indigo glows.",
+            "Deep teal fading to navy.",
+            "Purple to warm orange."
+          ],
+          "default": "none",
+          "markdownDescription": "Gradient behind the mirrored device. Also available from the **Background** button in the device toolbar, with a live preview."
         },
         "reflect.metroPort": {
           "type": "number",

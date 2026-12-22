@@ -178,6 +178,10 @@ describe('webview main', () => {
       ],
     });
     deliver({ type: 'simulator-hidden', hidden: true });
+    deliver({ type: 'background', background: 'aurora' });
+    expect(document.querySelector<HTMLElement>('.stage')?.dataset['background']).toBe('aurora');
+    document.querySelector<HTMLButtonElement>('.codicon-symbol-color')?.click();
+    expect(posted.at(-1)).toEqual({ type: 'pick-background' });
     const click = (selector: string) => document.querySelector<HTMLButtonElement>(selector)?.click();
     click('.status__row button[data-device-id="S1"]');
     expect(posted.at(-1)).toEqual({ type: 'open-device', deviceId: 'S1' });

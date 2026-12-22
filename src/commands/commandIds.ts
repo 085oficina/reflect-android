@@ -6,6 +6,7 @@ export const CommandIds = {
   startEmulator: 'reflect.startEmulator',
   showInSimulator: 'reflect.showInSimulator',
   showDeviceWindow: 'reflect.showDeviceWindow',
+  pickBackground: 'reflect.pickBackground',
   moveToEditor: 'reflect.moveToEditor',
   moveToSidebar: 'reflect.moveToSidebar',
   refreshDeviceInfo: 'reflect.refreshDeviceInfo',
