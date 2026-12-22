@@ -342,12 +342,21 @@ body {
 }
 
 .status__group-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
   font-size: 0.85em;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--vscode-descriptionForeground);
+}
+
+.status__group-icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
 }
 
 .status__row {

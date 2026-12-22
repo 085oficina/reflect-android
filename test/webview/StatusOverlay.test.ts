@@ -113,6 +113,20 @@ describe('StatusOverlay', () => {
     expect(root.querySelector<HTMLButtonElement>('.status__action')?.hidden).toBe(true);
   });
 
+  it('marks each group with its platform icon, hidden from screen readers', () => {
+    const overlay = new StatusOverlay(root, () => undefined);
+    overlay.setDevices(DEVICES);
+    overlay.showIdle();
+    const icons = [...root.querySelectorAll('.status__group-title')].map((title) => title.firstElementChild);
+    expect(icons.map((icon) => icon?.getAttribute('class'))).toEqual([
+      'status__group-icon status__group-icon--android',
+      'status__group-icon status__group-icon--android',
+      'status__group-icon status__group-icon--apple',
+    ]);
+    expect(icons.every((icon) => icon?.getAttribute('aria-hidden') === 'true')).toBe(true);
+    expect(icons.every((icon) => icon?.querySelector('path')?.getAttribute('fill') === 'currentColor')).toBe(true);
+  });
+
   it('renders a booting or shutting-down simulator with its detail and no button', () => {
     const overlay = new StatusOverlay(root, () => undefined);
     overlay.setDevices([item({ id: 'SIM-BUSY', name: 'iPhone 16', detail: 'iOS 26.0 · booting', platform: 'ios', kind: 'simulator', state: 'offline' })]);

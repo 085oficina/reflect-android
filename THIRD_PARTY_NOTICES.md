@@ -66,6 +66,14 @@ The library is distributed unmodified. Its source code is available at the proje
 - Copyright (c) Microsoft Corporation
 - License: Creative Commons Attribution 4.0 International (font), MIT (code)
 
+## Simple Icons (Android and Apple marks)
+
+- Project: https://simpleicons.org (https://github.com/simple-icons/simple-icons)
+- Version: 16.41.0 (path data copied into `src/webview/platformIcons.ts`)
+- License: CC0 1.0 Universal
+
+Android is a trademark of Google LLC. Apple is a trademark of Apple Inc. The marks only label the device groups and do not imply endorsement.
+
 ## idb (Indigo HID structures)
 
 - Project: https://github.com/facebook/idb (commit 8509ca666b5983171a73338114b7d0325ae15bf1, via simbeam-control)

@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-22
+
+### Changed
+
+- The empty Device view shows the Android and Apple marks next to the **Android devices**, **Android Emulators** and **iOS Simulators** group titles.
+
 ### Fixed
 
 - **iOS Simulator mirroring with Xcode 27:** Xcode 27 moved `SimulatorKit.framework` to `Xcode.app/Contents/SharedFrameworks`, so mirroring failed with "cannot load SimulatorKit.framework". Reflect now looks there first and falls back to the Xcode 26 location.
@@ -103,7 +109,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Automatic `adb` discovery with the `reflect.adbPath` setting.
 - Clear errors for missing `adb`, unauthorized or offline devices and mirroring failures.
 
-[Unreleased]: https://github.com/085oficina/reflect-android/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/085oficina/reflect-android/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/085oficina/reflect-android/compare/v0.3.0...v0.3.2
 [0.3.0]: https://github.com/085oficina/reflect-android/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/compare/v0.1.0...v0.1.1

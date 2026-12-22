@@ -1,4 +1,5 @@
 import type { DeviceListItem, SessionStateKind } from '../shared/protocol';
+import { type Platform, platformIcon } from './platformIcons';
 
 const STATE_TITLES: Readonly<Record<SessionStateKind, string>> = {
   idle: 'Preparing…',
@@ -18,10 +19,10 @@ const ACTION_LABELS: Readonly<Record<'open-device' | 'reconnect', string>> = {
 
 const IDLE_DETAIL = 'Connect a phone via USB with USB debugging on.';
 
-const GROUPS: readonly { readonly kind: DeviceListItem['kind']; readonly title: string }[] = [
-  { kind: 'physical', title: 'Android devices' },
-  { kind: 'emulator', title: 'Android Emulators' },
-  { kind: 'simulator', title: 'iOS Simulators' },
+const GROUPS: readonly { readonly kind: DeviceListItem['kind']; readonly title: string; readonly icon: Platform }[] = [
+  { kind: 'physical', title: 'Android devices', icon: 'android' },
+  { kind: 'emulator', title: 'Android Emulators', icon: 'android' },
+  { kind: 'simulator', title: 'iOS Simulators', icon: 'apple' },
 ];
 
 const rank = (device: DeviceListItem): number => (device.state === 'ready' ? 0 : 1);
@@ -91,7 +92,7 @@ export class StatusOverlay {
   }
 
   private renderIdleContent(): void {
-    this.devicesList.replaceChildren(...GROUPS.flatMap(({ kind, title }) => this.renderGroup(kind, title)));
+    this.devicesList.replaceChildren(...GROUPS.flatMap(({ kind, title, icon }) => this.renderGroup(kind, title, icon)));
     this.simulatorLink.hidden = !this.simulatorHidden;
     if (this.devices.length === 0) {
       this.detail.textContent = IDLE_DETAIL;
@@ -102,13 +103,15 @@ export class StatusOverlay {
     this.action.hidden = true;
   }
 
-  private renderGroup(kind: DeviceListItem['kind'], title: string): HTMLElement[] {
+  private renderGroup(kind: DeviceListItem['kind'], title: string, icon: Platform): HTMLElement[] {
     const members = this.devices.filter((device) => device.kind === kind).sort((a, b) => rank(a) - rank(b));
     if (members.length === 0) {
       return [];
     }
     const group = element('section', 'status__group');
-    group.append(element('h3', 'status__group-title', title), ...members.map((device) => this.renderRow(device)));
+    const heading = element('h3', 'status__group-title', title);
+    heading.prepend(platformIcon(icon));
+    group.append(heading, ...members.map((device) => this.renderRow(device)));
     return [group];
   }
 
