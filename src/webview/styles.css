@@ -111,40 +111,64 @@ body {
   padding: 28px;
 }
 
-/* Gradients behind the device (reflect.background). Dark on purpose: the idle text and the
-   device bezel stay readable on every theme. */
-.stage[data-background='midnight'] {
-  background: radial-gradient(120% 70% at 50% 0%, #1f2d5c 0%, #0e1226 55%, #07080f 100%);
+/* Solid surfaces behind the device (reflect.background), like a studio product shot:
+   one flat tone and a soft shadow under the phone. */
+.stage[data-background='carbon'] {
+  background: #161719;
 }
 
 .stage[data-background='graphite'] {
-  background: linear-gradient(160deg, #2c2f36 0%, #17191d 100%);
+  background: #2a2c30;
 }
 
-.stage[data-background='aurora'] {
-  background:
-    radial-gradient(70% 50% at 15% 10%, rgba(52, 211, 153, 0.32), transparent 70%),
-    radial-gradient(70% 55% at 90% 95%, rgba(99, 102, 241, 0.38), transparent 70%),
-    #0b0f17;
+.stage[data-background='slate'] {
+  background: #27313b;
 }
 
-.stage[data-background='ocean'] {
-  background: linear-gradient(180deg, #0c4a6e 0%, #0a2540 55%, #061324 100%);
+.stage[data-background='moss'] {
+  background: #2b3127;
 }
 
-.stage[data-background='sunset'] {
-  background: linear-gradient(170deg, #2e1a47 0%, #6b2a52 50%, #c2603f 100%);
+.stage[data-background='clay'] {
+  background: #3b2f2a;
 }
 
-.stage:not([data-background='none']) {
+.stage[data-background='paper'] {
+  --reflect-stage-shadow: rgb(40 32 20 / 22%);
+  --vscode-foreground: #2b2a27;
+  --vscode-descriptionForeground: #6b675f;
+  background: #e8e4db;
+}
+
+.stage:is([data-background='carbon'], [data-background='graphite'], [data-background='slate'], [data-background='moss'], [data-background='clay']) {
   --vscode-foreground: #e6e6e6;
-  --vscode-descriptionForeground: #b4b4b4;
+  --vscode-descriptionForeground: #a9a9a9;
+}
+
+.stage:not([data-background='none']):not(.stage--framed) .screen {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 6%),
+    0 18px 40px var(--reflect-stage-shadow, rgb(0 0 0 / 45%));
 }
 
 .stage--framed {
   --reflect-bezel-fill:
     0 0 0 var(--reflect-frame-bezel-width, 10px) var(--reflect-frame-bezel),
     0 var(--reflect-frame-chin, 0px) 0 var(--reflect-frame-bezel-width, 10px) var(--reflect-frame-bezel);
+  /* Aluminium band around the glass: a dark seam, the brushed rim, a thin highlight and the outer edge. */
+  --reflect-frame-rim:
+    0 0 0 calc(var(--reflect-frame-bezel-width, 10px) + 1px) var(--reflect-frame-seam),
+    0 var(--reflect-frame-chin, 0px) 0 calc(var(--reflect-frame-bezel-width, 10px) + 1px) var(--reflect-frame-seam),
+    0 0 0 calc(var(--reflect-frame-bezel-width, 10px) + 3px) var(--reflect-frame-rim-color),
+    0 var(--reflect-frame-chin, 0px) 0 calc(var(--reflect-frame-bezel-width, 10px) + 3px) var(--reflect-frame-rim-color),
+    0 0 0 calc(var(--reflect-frame-bezel-width, 10px) + 4px) var(--reflect-frame-rim-highlight),
+    0 var(--reflect-frame-chin, 0px) 0 calc(var(--reflect-frame-bezel-width, 10px) + 4px) var(--reflect-frame-rim-highlight),
+    0 0 0 calc(var(--reflect-frame-bezel-width, 10px) + 5px) var(--reflect-frame-rim-edge),
+    0 var(--reflect-frame-chin, 0px) 0 calc(var(--reflect-frame-bezel-width, 10px) + 5px) var(--reflect-frame-rim-edge);
+  /* Contact shadow plus a long soft one, sized to the whole body. */
+  --reflect-frame-depth:
+    0 2px 3px calc(var(--reflect-frame-bezel-width, 10px) + 5px) rgb(0 0 0 / 35%),
+    0 22px 48px calc(var(--reflect-frame-bezel-width, 10px) + 2px) var(--reflect-stage-shadow, rgb(0 0 0 / 45%));
 }
 
 .stage--framed .screen {
@@ -153,8 +177,35 @@ body {
   border-radius: var(--reflect-frame-radius, 28px);
   box-shadow:
     var(--reflect-bezel-fill),
-    0 0 0 calc(var(--reflect-frame-bezel-width, 10px) + 1px) var(--reflect-frame-edge),
-    0 14px 36px rgb(0 0 0 / 45%);
+    var(--reflect-frame-rim),
+    var(--reflect-frame-depth);
+}
+
+.side-buttons {
+  position: absolute;
+  pointer-events: none;
+}
+
+.side-buttons::before,
+.side-buttons::after {
+  content: '';
+  position: absolute;
+  right: calc(-1 * (var(--reflect-frame-bezel-width, 10px) + 8px));
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(90deg, var(--reflect-frame-rim-color), var(--reflect-frame-rim-highlight));
+  box-shadow: 1px 0 0 var(--reflect-frame-rim-edge);
+}
+
+/* Volume rocker above, power key below, like most Android phones. */
+.side-buttons::before {
+  top: 17%;
+  height: 13%;
+}
+
+.side-buttons::after {
+  top: 34%;
+  height: 7%;
 }
 
 .stage--framed.stage--actual .screen {
@@ -211,8 +262,12 @@ body {
 }
 
 :root {
-  --reflect-frame-bezel: #111111;
+  --reflect-frame-bezel: #0b0b0c;
   --reflect-frame-edge: #3a3a3a;
+  --reflect-frame-seam: #000000;
+  --reflect-frame-rim-color: #3b3d42;
+  --reflect-frame-rim-highlight: #6a6d73;
+  --reflect-frame-rim-edge: #1c1d20;
   --reflect-highlight-content: rgb(111 168 220 / 66%);
   --reflect-highlight-padding: rgb(147 196 125 / 55%);
   --reflect-highlight-margin: rgb(246 178 107 / 66%);
@@ -278,7 +333,7 @@ body {
   box-shadow:
     var(--reflect-bezel-fill),
     0 0 0 calc(var(--reflect-frame-bezel-width, 10px) + 2px) var(--reflect-highlight-border),
-    0 14px 36px rgb(0 0 0 / 45%);
+    var(--reflect-frame-depth);
 }
 
 .screen:focus-visible {
@@ -289,7 +344,8 @@ body {
   box-shadow:
     var(--reflect-bezel-fill),
     0 0 0 calc(var(--reflect-frame-bezel-width, 10px) + 1px) var(--vscode-focusBorder, var(--reflect-frame-edge)),
-    0 14px 36px rgb(0 0 0 / 45%);
+    var(--reflect-frame-rim),
+    var(--reflect-frame-depth);
 }
 
 .screen[hidden] {

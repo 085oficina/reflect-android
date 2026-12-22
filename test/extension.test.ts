@@ -635,33 +635,33 @@ describe('extension', () => {
 
   it('paints the sidebar and editor mirrors with the background gradient and saves the one picked', async () => {
     await setup();
-    workspace.configuration.set('reflect.background', 'midnight');
+    workspace.configuration.set('reflect.background', 'carbon');
     const sidebar = resolveSidebar();
     const backgrounds = (posted: readonly unknown[]) =>
       posted.map((envelope) => (envelope as { message: { type: string; background?: string } }).message).filter((message) => message.type === 'background').map((message) => message.background);
     sidebar.webview.received.fire({ deviceId: undefined, message: { type: 'ready' } });
-    expect(backgrounds(sidebar.webview.posted)).toEqual(['midnight']);
+    expect(backgrounds(sidebar.webview.posted)).toEqual(['carbon']);
     await openDevice('reflect.openDeviceInEditor');
     const panel = window.panels[0]!;
     panel.webview.received.fire({ deviceId: undefined, message: { type: 'ready' } });
-    expect(backgrounds(panel.webview.posted)).toEqual(['midnight']);
+    expect(backgrounds(panel.webview.posted)).toEqual(['carbon']);
 
     panel.webview.received.fire({ deviceId: undefined, message: { type: 'pick-background' } });
     expect(commands.executeCommand).toHaveBeenCalledWith('reflect.pickBackground');
     const picked = commands.registered.get('reflect.pickBackground')?.() as Promise<void>;
     const pick = window.quickPicks[0] as unknown as { activate(match: (item: { background: string }) => boolean): void; accept(): void };
-    pick.activate((item) => item.background === 'ocean');
+    pick.activate((item) => item.background === 'clay');
     pick.accept();
     await picked;
-    expect(workspace.configuration.get('reflect.background')).toBe('ocean');
-    expect(backgrounds(sidebar.webview.posted)).toEqual(['midnight', 'ocean', 'ocean']);
+    expect(workspace.configuration.get('reflect.background')).toBe('clay');
+    expect(backgrounds(sidebar.webview.posted)).toEqual(['carbon', 'clay', 'clay']);
 
     panel.dispose();
     workspace.changeConfiguration('reflect.location');
-    workspace.configuration.set('reflect.background', 'sunset');
+    workspace.configuration.set('reflect.background', 'paper');
     workspace.changeConfiguration('reflect.background');
-    expect(backgrounds(panel.webview.posted)).toEqual(['midnight', 'ocean', 'ocean']);
-    expect(backgrounds(sidebar.webview.posted)).toEqual(['midnight', 'ocean', 'ocean', 'sunset']);
+    expect(backgrounds(panel.webview.posted)).toEqual(['carbon', 'clay', 'clay']);
+    expect(backgrounds(sidebar.webview.posted)).toEqual(['carbon', 'clay', 'clay', 'paper']);
   });
 
   it('opens a mirror panel for the selected device and closes it cleanly', async () => {

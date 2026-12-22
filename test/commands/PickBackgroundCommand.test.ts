@@ -36,7 +36,7 @@ class FakeQuickPick implements BackgroundQuickPick {
   }
 }
 
-const setup = (current: Background = 'midnight') => {
+const setup = (current: Background = 'carbon') => {
   const pick = new FakeQuickPick();
   const backgrounds = {
     current,
@@ -50,33 +50,34 @@ const setup = (current: Background = 'midnight') => {
 
 describe('PickBackgroundCommand', () => {
   it('lists every gradient with the current one marked and active', () => {
-    const { pick, command } = setup('aurora');
+    const { pick, command } = setup('slate');
     void command.execute();
     expect(command.id).toBe(CommandIds.pickBackground);
     expect(pick.shown).toBe(true);
     expect(pick.title).toBe('Reflect: Background');
-    expect(pick.placeholder).toBe('Pick the gradient behind the device');
+    expect(pick.placeholder).toBe('Pick the surface behind the device');
     expect(pick.items.map((item) => [item.label, item.description])).toEqual([
       ['None', undefined],
-      ['Midnight', undefined],
+      ['Carbon', undefined],
       ['Graphite', undefined],
-      ['Aurora', 'current'],
-      ['Ocean', undefined],
-      ['Sunset', undefined],
+      ['Slate', 'current'],
+      ['Moss', undefined],
+      ['Clay', undefined],
+      ['Paper', undefined],
     ]);
-    expect(pick.activeItems.map((item) => item.background)).toEqual(['aurora']);
+    expect(pick.activeItems.map((item) => item.background)).toEqual(['slate']);
   });
 
   it('previews while moving and saves the gradient picked with Enter', async () => {
     const { pick, backgrounds, command } = setup();
     const done = command.execute();
-    pick.move('ocean');
+    pick.move('clay');
     pick.active.fire([]);
-    pick.move('sunset');
+    pick.move('paper');
     pick.accept.fire();
     await done;
-    expect(backgrounds.preview.mock.calls).toEqual([['ocean'], ['sunset']]);
-    expect(backgrounds.save).toHaveBeenCalledWith('sunset');
+    expect(backgrounds.preview.mock.calls).toEqual([['clay'], ['paper']]);
+    expect(backgrounds.save).toHaveBeenCalledWith('paper');
     expect(backgrounds.restore).not.toHaveBeenCalled();
     expect(pick.disposed).toBe(true);
   });
@@ -101,7 +102,7 @@ describe('PickBackgroundCommand', () => {
   it('puts the saved gradient back when closed with Esc', async () => {
     const { pick, backgrounds, command } = setup();
     const done = command.execute();
-    pick.move('ocean');
+    pick.move('clay');
     pick.hide();
     await done;
     expect(backgrounds.restore).toHaveBeenCalledOnce();

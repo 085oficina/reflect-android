@@ -40,6 +40,7 @@ export class ViewOptions implements Disposable {
   private readonly abort = new AbortController();
   private deviceFrame: DeviceFrame | undefined;
   private homeButton: HTMLElement | undefined;
+  private sideButtons: HTMLElement | undefined;
 
   constructor(
     toolbar: HTMLElement,
@@ -77,6 +78,7 @@ export class ViewOptions implements Disposable {
 
   dispose(): void {
     this.homeButton?.remove();
+    this.sideButtons?.remove();
     this.observer.disconnect();
     this.abort.abort();
   }
@@ -117,6 +119,7 @@ export class ViewOptions implements Disposable {
 
   private applyFrame(): void {
     const frame = this.deviceFrame;
+    this.placeSideButtons(this.state.frame && frame !== undefined);
     if (!frame || isGenericFrame(frame)) {
       this.clearFrame();
       return;
@@ -148,6 +151,22 @@ export class ViewOptions implements Disposable {
       this.stage.style.removeProperty(name);
     }
     this.placeHomeButton(false, 0);
+  }
+
+  /** Power and volume keys on the right edge, drawn by CSS around the screen box. */
+  private placeSideButtons(visible: boolean): void {
+    if (!visible) {
+      this.sideButtons?.remove();
+      this.sideButtons = undefined;
+      return;
+    }
+    const buttons = this.sideButtons ?? this.stage.appendChild(document.createElement('div'));
+    buttons.className = 'side-buttons';
+    buttons.style.left = `${this.canvas.offsetLeft}px`;
+    buttons.style.top = `${this.canvas.offsetTop}px`;
+    buttons.style.width = `${this.canvas.offsetWidth}px`;
+    buttons.style.height = `${this.canvas.offsetHeight}px`;
+    this.sideButtons = buttons;
   }
 
   private placeHomeButton(visible: boolean, chin: number): void {

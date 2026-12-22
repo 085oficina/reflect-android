@@ -10,7 +10,7 @@ export interface BackgroundSetting {
 }
 
 /**
- * Keeps every mirror webview (sidebar and editor tabs) painted with the chosen gradient.
+ * Keeps every mirror webview (sidebar and editor tabs) painted with the chosen background.
  * A webview gets the current value when it reports `ready` and again whenever the setting
  * changes; `preview` paints without saving, for the picker's live preview.
  */

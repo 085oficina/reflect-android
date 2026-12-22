@@ -3,7 +3,7 @@ import { BACKGROUND_LABELS, BACKGROUNDS, DEFAULT_BACKGROUND, toBackground } from
 
 describe('background', () => {
   it('keeps known gradients and falls back to none for anything else', () => {
-    expect(toBackground('aurora')).toBe('aurora');
+    expect(toBackground('slate')).toBe('slate');
     expect(toBackground('neon')).toBe('none');
     expect(toBackground(undefined)).toBe('none');
     expect(toBackground(3)).toBe('none');
@@ -11,6 +11,6 @@ describe('background', () => {
   });
 
   it('labels every gradient', () => {
-    expect(BACKGROUNDS.map((background) => BACKGROUND_LABELS[background])).toEqual(['None', 'Midnight', 'Graphite', 'Aurora', 'Ocean', 'Sunset']);
+    expect(BACKGROUNDS.map((background) => BACKGROUND_LABELS[background])).toEqual(['None', 'Carbon', 'Graphite', 'Slate', 'Moss', 'Clay', 'Paper']);
   });
 });

@@ -1,15 +1,16 @@
-/** Gradients that can sit behind the mirrored device. `none` keeps the editor background. */
-export const BACKGROUNDS = ['none', 'midnight', 'graphite', 'aurora', 'ocean', 'sunset'] as const;
+/** Solid surfaces that can sit behind the mirrored device. `none` keeps the editor background. */
+export const BACKGROUNDS = ['none', 'carbon', 'graphite', 'slate', 'moss', 'clay', 'paper'] as const;
 
 export type Background = (typeof BACKGROUNDS)[number];
 
 export const BACKGROUND_LABELS: Readonly<Record<Background, string>> = {
   none: 'None',
-  midnight: 'Midnight',
+  carbon: 'Carbon',
   graphite: 'Graphite',
-  aurora: 'Aurora',
-  ocean: 'Ocean',
-  sunset: 'Sunset',
+  slate: 'Slate',
+  moss: 'Moss',
+  clay: 'Clay',
+  paper: 'Paper',
 };
 
 export const DEFAULT_BACKGROUND: Background = 'none';

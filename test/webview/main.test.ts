@@ -178,8 +178,8 @@ describe('webview main', () => {
       ],
     });
     deliver({ type: 'simulator-hidden', hidden: true });
-    deliver({ type: 'background', background: 'aurora' });
-    expect(document.querySelector<HTMLElement>('.stage')?.dataset['background']).toBe('aurora');
+    deliver({ type: 'background', background: 'slate' });
+    expect(document.querySelector<HTMLElement>('.stage')?.dataset['background']).toBe('slate');
     document.querySelector<HTMLButtonElement>('.codicon-symbol-color')?.click();
     expect(posted.at(-1)).toEqual({ type: 'pick-background' });
     const click = (selector: string) => document.querySelector<HTMLButtonElement>(selector)?.click();

@@ -279,22 +279,24 @@
           "type": "string",
           "enum": [
             "none",
-            "midnight",
+            "carbon",
             "graphite",
-            "aurora",
-            "ocean",
-            "sunset"
+            "slate",
+            "moss",
+            "clay",
+            "paper"
           ],
           "enumDescriptions": [
-            "The editor background, no gradient.",
-            "Deep navy with a soft blue glow at the top.",
+            "The editor background.",
+            "Near black.",
             "Neutral dark grey.",
-            "Near black with green and indigo glows.",
-            "Deep teal fading to navy.",
-            "Purple to warm orange."
+            "Dark blue-grey.",
+            "Dark olive green.",
+            "Dark warm brown.",
+            "Light warm paper."
           ],
           "default": "none",
-          "markdownDescription": "Gradient behind the mirrored device. Also available from the **Background** button in the device toolbar, with a live preview."
+          "markdownDescription": "Solid surface behind the mirrored device, with a soft shadow under it. Also available from the **Background** button in the device toolbar, with a live preview."
         },
         "reflect.metroPort": {
           "type": "number",

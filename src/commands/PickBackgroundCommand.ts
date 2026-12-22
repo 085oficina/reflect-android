@@ -29,7 +29,7 @@ interface Backgrounds {
   save(background: Background): Promise<void>;
 }
 
-/** Lists the gradients with a live preview; Enter saves, Esc puts the saved one back. */
+/** Lists the backgrounds with a live preview; Enter saves, Esc puts the saved one back. */
 export class PickBackgroundCommand implements ICommand {
   readonly id = CommandIds.pickBackground;
 
@@ -47,7 +47,7 @@ export class PickBackgroundCommand implements ICommand {
     }));
     const pick = this.createQuickPick();
     pick.title = 'Reflect: Background';
-    pick.placeholder = 'Pick the gradient behind the device';
+    pick.placeholder = 'Pick the surface behind the device';
     pick.items = items;
     pick.activeItems = items.filter((item) => item.background === current);
     let accepted = false;

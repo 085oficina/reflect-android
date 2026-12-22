@@ -4,7 +4,7 @@ import { MirrorBackground } from '../../src/mirror/MirrorBackground';
 import type { Background } from '../../src/shared/background';
 import { FakeChannel } from '../fakes/FakeSurface';
 
-const setup = (initial: unknown = 'midnight') => {
+const setup = (initial: unknown = 'carbon') => {
   let value = initial;
   const changes = new Emitter<void>();
   const write = vi.fn((background: Background) => {
@@ -21,16 +21,16 @@ const painted = (channel: FakeChannel) => channel.posted.filter((message) => mes
 
 describe('MirrorBackground', () => {
   it('reads the setting, falling back to none', () => {
-    expect(setup('ocean').background.current).toBe('ocean');
+    expect(setup('clay').background.current).toBe('clay');
     expect(setup('neon').background.current).toBe('none');
   });
 
   it('paints a webview with the current gradient when it reports ready', () => {
-    const { background } = setup('aurora');
+    const { background } = setup('slate');
     const channel = new FakeChannel();
     background.attach(channel);
     channel.messages.fire({ type: 'ready' });
-    expect(painted(channel)).toEqual(['aurora']);
+    expect(painted(channel)).toEqual(['slate']);
   });
 
   it('asks for the picker when the webview button is pressed and ignores other messages', () => {
@@ -50,25 +50,25 @@ describe('MirrorBackground', () => {
     const panel = new FakeChannel();
     background.attach(sidebar);
     const panelAttachment = background.attach(panel);
-    set('sunset');
+    set('paper');
     changes.fire();
     panelAttachment.dispose();
     set('graphite');
     changes.fire();
     panel.messages.fire({ type: 'ready' });
-    expect(painted(sidebar)).toEqual(['sunset', 'graphite']);
-    expect(painted(panel)).toEqual(['sunset']);
+    expect(painted(sidebar)).toEqual(['paper', 'graphite']);
+    expect(painted(panel)).toEqual(['paper']);
   });
 
   it('previews without saving, restores the saved one and saves through the setting', async () => {
-    const { background, write } = setup('midnight');
+    const { background, write } = setup('carbon');
     const channel = new FakeChannel();
     background.attach(channel);
-    background.preview('ocean');
+    background.preview('clay');
     background.restore();
-    await background.save('aurora');
-    expect(write).toHaveBeenCalledWith('aurora');
-    expect(painted(channel)).toEqual(['ocean', 'midnight', 'aurora']);
+    await background.save('slate');
+    expect(write).toHaveBeenCalledWith('slate');
+    expect(painted(channel)).toEqual(['clay', 'carbon', 'slate']);
   });
 
   it('stops listening when disposed', () => {
@@ -77,7 +77,7 @@ describe('MirrorBackground', () => {
     background.attach(channel);
     background.dispose();
     changes.fire();
-    background.preview('ocean');
+    background.preview('clay');
     expect(channel.posted).toEqual([]);
   });
 });

@@ -16,7 +16,7 @@ describe('StageBackground', () => {
     expect(stage.dataset['background']).toBe('none');
     background.button.click();
     expect(onPick).toHaveBeenCalledOnce();
-    background.set('aurora');
-    expect(stage.dataset['background']).toBe('aurora');
+    background.set('slate');
+    expect(stage.dataset['background']).toBe('slate');
   });
 });
