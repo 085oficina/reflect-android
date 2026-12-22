@@ -282,7 +282,7 @@ export class HelperMirrorSession implements IMirrorSession {
     switch (event.code) {
       case 'xcode-unsupported':
       case 'framework-unavailable':
-        return new XcodeUnsupportedError(this.xcodeVersion, message ? [message] : []);
+        return new XcodeUnsupportedError(event.xcodeVersion ?? this.xcodeVersion, message ? [message] : []);
       case 'device-not-booted':
       case 'device-not-found':
         return new SimulatorNotBootedError(this.device.name);

@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- **iOS Simulator mirroring with Xcode 27:** Xcode 27 moved `SimulatorKit.framework` to `Xcode.app/Contents/SharedFrameworks`, so mirroring failed with "cannot load SimulatorKit.framework". Reflect now looks there first and falls back to the Xcode 26 location.
+- The "not supported" error now names the Xcode version (for example "Xcode 27.3") instead of "unknown version" when mirroring fails during start-up.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

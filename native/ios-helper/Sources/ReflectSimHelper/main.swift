@@ -55,10 +55,13 @@ NSSetUncaughtExceptionHandler { exception in
     }
 }
 
+/// Set once the version check passed, so later start-up errors can name the Xcode.
+nonisolated(unsafe) var knownXcodeVersion: String?
+
 /// Reports a fatal start-up error as an `error` event and exits 2.
 func fail(_ error: HelperError) -> Never {
     log("\(error.code): \(error.message)")
-    send { try writer.writeError(error) }
+    send { try writer.writeError(error, xcodeVersion: knownXcodeVersion) }
     exit(HelperError.exitCode)
 }
 
@@ -68,6 +71,7 @@ let located: LocatedDevice
 let capabilities: [String]
 do {
     environment = try XcodeEnvironment.load(runner: ProcessCommandRunner())
+    knownXcodeVersion = environment.version
     resolver = try DynamicFrameworkResolver(developerDir: environment.developerDir)
     switch CompatibilityProbe.run(resolver: resolver) {
     case .supported(let found):

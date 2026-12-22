@@ -46,30 +46,49 @@ public enum CompatibilityProbe {
     }
 }
 
+/// Where Xcode keeps the private frameworks the helper loads.
+public enum FrameworkPaths {
+    /// Xcode 27 moved SimulatorKit to `Contents/SharedFrameworks`; Xcode 26 keeps it in
+    /// `Contents/Developer/Library/PrivateFrameworks`. The newer location is tried first.
+    public static func simulatorKitCandidates(developerDir: String) -> [String] {
+        let contents = (developerDir as NSString).deletingLastPathComponent
+        return [
+            contents + "/SharedFrameworks/SimulatorKit.framework/SimulatorKit",
+            developerDir + "/Library/PrivateFrameworks/SimulatorKit.framework/SimulatorKit",
+        ]
+    }
+}
+
 /// `dlopen`/`dlsym` resolver. Loading CoreSimulator also registers its ObjC classes.
 /// Handles are kept for the process lifetime (never `dlclose`d).
 public final class DynamicFrameworkResolver: SymbolResolving {
     private let handles: [String: UnsafeMutableRawPointer]
 
     public init(developerDir: String) throws {
-        let paths = [
-            PrivateFramework.coreSimulator:
-                "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/CoreSimulator",
-            PrivateFramework.simulatorKit:
-                developerDir + "/Library/PrivateFrameworks/SimulatorKit.framework/SimulatorKit",
-            PrivateFramework.ioKit: "/System/Library/Frameworks/IOKit.framework/IOKit",
-        ]
         var handles: [String: UnsafeMutableRawPointer] = [:]
         // CoreSimulator first: SimulatorKit links against it.
-        for key in [PrivateFramework.coreSimulator, PrivateFramework.simulatorKit, PrivateFramework.ioKit] {
-            let path = paths[key]!
-            guard let handle = dlopen(path, RTLD_NOW | RTLD_GLOBAL) else {
-                let reason = dlerror().map { String(cString: $0) } ?? "unknown error"
-                throw HelperError.frameworkUnavailable("cannot load \(key) (\(path)): \(reason)")
-            }
-            handles[key] = handle
-        }
+        handles[PrivateFramework.coreSimulator] = try Self.open(
+            PrivateFramework.coreSimulator,
+            candidates: ["/Library/Developer/PrivateFrameworks/CoreSimulator.framework/CoreSimulator"])
+        handles[PrivateFramework.simulatorKit] = try Self.open(
+            PrivateFramework.simulatorKit,
+            candidates: FrameworkPaths.simulatorKitCandidates(developerDir: developerDir))
+        handles[PrivateFramework.ioKit] = try Self.open(
+            PrivateFramework.ioKit,
+            candidates: ["/System/Library/Frameworks/IOKit.framework/IOKit"])
         self.handles = handles
+    }
+
+    /// Opens the first candidate that loads. The error lists every path tried.
+    private static func open(_ key: String, candidates: [String]) throws -> UnsafeMutableRawPointer {
+        var reasons: [String] = []
+        for path in candidates {
+            if let handle = dlopen(path, RTLD_NOW | RTLD_GLOBAL) {
+                return handle
+            }
+            reasons.append("\(path): \(dlerror().map { String(cString: $0) } ?? "unknown error")")
+        }
+        throw HelperError.frameworkUnavailable("cannot load \(key) (\(reasons.joined(separator: "; ")))")
     }
 
     public func symbol(_ name: String, in framework: String) -> UnsafeMutableRawPointer? {

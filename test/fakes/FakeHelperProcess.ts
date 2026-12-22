@@ -69,7 +69,7 @@ export class FakeHelperProcess implements IHelperProcess {
     this.emit({ kind: 'video-frame', keyframe, pts, data: new Uint8Array(data) });
   }
 
-  event(event: { type: string; code?: string; message?: string }): void {
+  event(event: { type: string; code?: string; message?: string; xcodeVersion?: string }): void {
     this.emit({ kind: 'event', event });
   }
 

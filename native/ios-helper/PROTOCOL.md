@@ -102,6 +102,16 @@ A failure is reported as one `event` frame, then the helper exits with code **2*
 { "type": "error", "code": "device-not-booted", "message": "simulator is not booted (state: Shutdown)" }
 ```
 
+Errors raised after the version check also carry `xcodeVersion`, so the extension can name the
+Xcode even though `hello` never arrived:
+
+```json
+{ "type": "error", "code": "framework-unavailable", "message": "cannot load SimulatorKit (…)", "xcodeVersion": "27.3" }
+```
+
+SimulatorKit is looked up in `Xcode.app/Contents/SharedFrameworks` (Xcode 27 and newer) and then in
+`Xcode.app/Contents/Developer/Library/PrivateFrameworks` (Xcode 26).
+
 | code | meaning |
 |------|---------|
 | `xcode-unsupported` | no Xcode, Xcode older than 26, or a required private API is missing |

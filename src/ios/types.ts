@@ -50,6 +50,8 @@ export interface HelperEvent {
   readonly type: string;
   readonly code?: string;
   readonly message?: string;
+  /** Sent with start-up errors raised after the Xcode version check. */
+  readonly xcodeVersion?: string;
 }
 
 export type HelperCommand =

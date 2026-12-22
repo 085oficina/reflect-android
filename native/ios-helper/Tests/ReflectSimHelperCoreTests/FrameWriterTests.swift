@@ -52,6 +52,16 @@ final class Capture: @unchecked Sendable {
         #expect(obj == ["type": "error", "code": "device-not-found", "message": "no simulator with UDID U"])
     }
 
+    @Test func errorEventCarriesTheXcodeVersionWhenKnown() throws {
+        let (w, c) = makeWriter()
+        try w.writeError(.frameworkUnavailable("cannot load SimulatorKit"), xcodeVersion: "27.3")
+        let obj = try JSONSerialization.jsonObject(with: Data(c.data[5...])) as? [String: String]
+        #expect(obj == [
+            "type": "error", "code": "framework-unavailable",
+            "message": "cannot load SimulatorKit", "xcodeVersion": "27.3",
+        ])
+    }
+
     @Test func sinkFailureIsSurfacedAsOutputClosed() {
         struct Broken: Error {}
         let w = FrameWriter { _ in throw Broken() }

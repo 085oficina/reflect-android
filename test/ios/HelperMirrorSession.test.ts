@@ -191,6 +191,16 @@ describe('HelperMirrorSession', () => {
     expect(((await xcodeFailure) as XcodeUnsupportedError).missing).toEqual(['Xcode 25']);
   });
 
+  it('names the Xcode version the helper sends with a start-up error', async () => {
+    const context = setup();
+    const failure = context.session.start().catch((error: unknown) => error);
+    await vi.advanceTimersByTimeAsync(0);
+    context.helper.event({ type: 'error', code: 'framework-unavailable', message: 'cannot load SimulatorKit', xcodeVersion: '27.3' });
+    const error = (await failure) as XcodeUnsupportedError;
+    expect(error.xcodeVersion).toBe('27.3');
+    expect(error.message).toContain('Xcode 27.3 is not supported');
+  });
+
   it('rejects when the helper exits before streaming', async () => {
     const context = setup();
     const failure = context.session.start().catch((error: unknown) => error);

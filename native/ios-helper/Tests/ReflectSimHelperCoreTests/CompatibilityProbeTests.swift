@@ -32,3 +32,17 @@ struct FakeResolver: SymbolResolving {
             missing: ["SimServiceContext", "SimulatorKit.SimDeviceLegacyHIDClient", "IOHIDEventAppendEvent"]))
     }
 }
+
+@Suite struct FrameworkPathsTests {
+    @Test func simulatorKitTriesSharedFrameworksBeforePrivateFrameworks() {
+        #expect(FrameworkPaths.simulatorKitCandidates(developerDir: "/Applications/Xcode.app/Contents/Developer") == [
+            "/Applications/Xcode.app/Contents/SharedFrameworks/SimulatorKit.framework/SimulatorKit",
+            "/Applications/Xcode.app/Contents/Developer/Library/PrivateFrameworks/SimulatorKit.framework/SimulatorKit",
+        ])
+    }
+
+    @Test func simulatorKitFollowsANonDefaultXcode() {
+        #expect(FrameworkPaths.simulatorKitCandidates(developerDir: "/Applications/Xcode-26.6.app/Contents/Developer").first
+            == "/Applications/Xcode-26.6.app/Contents/SharedFrameworks/SimulatorKit.framework/SimulatorKit")
+    }
+}

@@ -48,9 +48,12 @@ public final class FrameWriter: @unchecked Sendable {
         try writeEvent(["type": type, "message": message])
     }
 
-    /// `{"type":"error","code":…,"message":…}`
-    public func writeError(_ error: HelperError) throws {
-        try writeEvent(["type": "error", "code": error.code, "message": error.message])
+    /// `{"type":"error","code":…,"message":…}`, plus `xcodeVersion` when it is already known,
+    /// so a start-up failure after the version check still names the Xcode.
+    public func writeError(_ error: HelperError, xcodeVersion: String? = nil) throws {
+        var fields = ["type": "error", "code": error.code, "message": error.message]
+        fields["xcodeVersion"] = xcodeVersion
+        try writeEvent(fields)
     }
 
     /// `{"type":"orientation-changed","orientation":…}`
