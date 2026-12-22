@@ -12,13 +12,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/GabrielCordeiroBarrosoTeles/reflect-android.git"
+    "url": "https://github.com/085oficina/reflect-android.git"
   },
   "bugs": {
-    "url": "https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/issues"
+    "url": "https://github.com/085oficina/reflect-android/issues"
   },
-  "homepage": "https://github.com/GabrielCordeiroBarrosoTeles/reflect-android#readme",
-  "qna": "https://github.com/GabrielCordeiroBarrosoTeles/reflect-android/discussions",
+  "homepage": "https://github.com/085oficina/reflect-android#readme",
+  "qna": "https://github.com/085oficina/reflect-android/discussions",
   "sponsor": {
     "url": "https://github.com/sponsors/GabrielCordeiroBarrosoTeles"
   },
@@ -74,7 +74,7 @@
         "command": "reflect.openDevice",
         "title": "Open Device",
         "category": "Reflect",
-        "icon": "$(device-mobile)"
+        "icon": "$(arrow-swap)"
       },
       {
         "command": "reflect.openDeviceInEditor",
@@ -252,6 +252,18 @@
         "title": "Choose Background",
         "category": "Reflect",
         "icon": "$(symbol-color)"
+      },
+      {
+        "command": "reflect.closeDevice",
+        "title": "Close Device",
+        "category": "Reflect",
+        "icon": "$(close)"
+      },
+      {
+        "command": "reflect.shutDownDevice",
+        "title": "Shut Down Device",
+        "category": "Reflect",
+        "icon": "$(debug-stop)"
       }
     ],
     "configuration": {
@@ -422,6 +434,16 @@
           "command": "reflect.clearStorage",
           "when": "view == reflect.tools && reflect.toolsTab == storage",
           "group": "9_danger@1"
+        },
+        {
+          "command": "reflect.shutDownDevice",
+          "when": "view == reflect.deviceView && reflect.mirroredKind =~ /^(simulator|emulator)$/",
+          "group": "navigation@3"
+        },
+        {
+          "command": "reflect.closeDevice",
+          "when": "view == reflect.deviceView && reflect.mirroredKind",
+          "group": "navigation@4"
         }
       ],
       "commandPalette": [
@@ -468,9 +490,22 @@
         {
           "command": "reflect.showDeviceWindow",
           "when": "false"
+        },
+        {
+          "command": "reflect.closeDevice",
+          "when": "reflect.mirroredKind"
+        },
+        {
+          "command": "reflect.shutDownDevice",
+          "when": "reflect.mirroredKind =~ /^(simulator|emulator)$/"
         }
       ],
       "editor/title": [
+        {
+          "command": "reflect.shutDownDevice",
+          "when": "activeWebviewPanelId == 'reflect.mirror' && reflect.mirroredKind =~ /^(simulator|emulator)$/",
+          "group": "navigation"
+        },
         {
           "command": "reflect.moveToSidebar",
           "when": "activeWebviewPanelId == 'reflect.mirror'",
