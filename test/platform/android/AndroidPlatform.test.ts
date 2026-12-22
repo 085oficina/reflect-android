@@ -62,9 +62,9 @@ describe('AndroidPlatform', () => {
   });
 
   it('frames known phones by model and everything else with the generic look', () => {
-    expect(build().frame(device({ model: 'SM S928B' }))).toEqual({ screenCornerRadius: 0.03, bezel: 0.017, chin: 0 });
-    expect(build().frame(device({ model: 'Moto g84' }))).toBe(GENERIC_FRAME);
-    expect(build().frame(device({ kind: 'emulator', model: 'sdk gphone64 arm64' }))).toBe(GENERIC_FRAME);
+    expect(build().frame(device({ model: 'SM S928B' }))).toEqual({ screenCornerRadius: 0.03, bezel: 0.017, chin: 0, keys: 'android' });
+    expect(build().frame(device({ model: 'Moto g84' }))).toEqual({ ...GENERIC_FRAME, keys: 'android' });
+    expect(build().frame(device({ kind: 'emulator', model: 'sdk gphone64 arm64' }))).toEqual({ ...GENERIC_FRAME, keys: 'android' });
   });
 
   it('creates a scrcpy mirror session', () => {

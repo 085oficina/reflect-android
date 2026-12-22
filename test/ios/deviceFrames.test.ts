@@ -6,7 +6,7 @@ const round = (value: number) => Math.round(value * 10000) / 10000;
 
 describe('frameForModel', () => {
   it('derives the iPhone 15 corner radius from 55pt over a 393pt screen', () => {
-    expect(frameForModel('iPhone 15')).toEqual({ screenCornerRadius: round(55 / 393), bezel: 0.04, chin: 0 });
+    expect(frameForModel('iPhone 15')).toEqual({ screenCornerRadius: round(55 / 393), bezel: 0.04, chin: 0, keys: 'iphone' });
   });
 
   it.each([
@@ -25,6 +25,7 @@ describe('frameForModel', () => {
     ['iPhone 13 Pro', 47.33, 390],
     ['iPhone 14', 47.33, 390],
     ['iPhone 16e', 47.33, 390],
+    ['iPhone 17e', 47.33, 390],
     ['iPhone 12 Pro Max', 53.33, 428],
     ['iPhone 13 Pro Max', 53.33, 428],
     ['iPhone 14 Plus', 53.33, 428],
@@ -42,11 +43,11 @@ describe('frameForModel', () => {
     ['iPhone 17 Pro Max', 62, 440],
     ['iPhone Air', 62, 420],
   ])('uses the display radius of %s', (name, radius, width) => {
-    expect(frameForModel(name)).toEqual({ screenCornerRadius: round(radius / width), bezel: 0.04, chin: 0 });
+    expect(frameForModel(name)).toEqual({ screenCornerRadius: round(radius / width), bezel: 0.04, chin: 0, keys: 'iphone' });
   });
 
   it.each(['iPhone SE (2nd generation)', 'iPhone SE (3rd generation)', 'iPhone 8', 'iPhone 8 Plus'])('gives %s a chin for the home button', (name) => {
-    expect(frameForModel(name)).toEqual({ screenCornerRadius: 0, bezel: 0.06, chin: 0.3 });
+    expect(frameForModel(name)).toEqual({ screenCornerRadius: 0, bezel: 0.06, chin: 0.3, keys: 'iphone' });
   });
 
   it.each(['iPad Pro 13-inch (M4)', 'iPhone 99', ''])('falls back to the generic frame for %j', (name) => {

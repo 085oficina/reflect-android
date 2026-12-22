@@ -3,10 +3,15 @@ import type { Background } from './background';
 
 export type VideoDecoderPreference = 'hardware' | 'software';
 
+/** Where the hardware keys sit: Android keeps volume and power on the right, iPhone splits them. */
+export type DeviceKeys = 'android' | 'iphone';
+
 export interface DeviceFrame {
   readonly screenCornerRadius: number;
   readonly bezel: number;
   readonly chin: number;
+  /** Side keys to draw; none for tablets and unknown devices. */
+  readonly keys?: DeviceKeys;
 }
 
 export type SessionStateKind = 'idle' | 'connecting' | 'streaming' | 'disconnected' | 'error' | 'closed';

@@ -185,22 +185,49 @@ body {
 .side-buttons::after {
   content: '';
   position: absolute;
-  right: calc(-1 * (var(--reflect-frame-bezel-width, 10px) + 8px));
   width: 3px;
+  --reflect-key-offset: calc(-1 * (var(--reflect-frame-bezel-width, 10px) + 8px));
+}
+
+.side-buttons--android::before,
+.side-buttons--android::after,
+.side-buttons--iphone::after {
+  right: var(--reflect-key-offset);
   border-radius: 0 2px 2px 0;
   background: linear-gradient(90deg, var(--reflect-frame-rim-color), var(--reflect-frame-rim-highlight));
   box-shadow: 1px 0 0 var(--reflect-frame-rim-edge);
 }
 
-/* Volume rocker above, power key below, like most Android phones. */
-.side-buttons::before {
+/* Android: volume rocker above, power key below, both on the right. */
+.side-buttons--android::before {
   top: 17%;
   height: 13%;
 }
 
-.side-buttons::after {
+.side-buttons--android::after {
   top: 34%;
   height: 7%;
+}
+
+/* iPhone: action button and the two volume keys on the left, side button on the right. */
+.side-buttons--iphone::before {
+  left: var(--reflect-key-offset);
+  top: 16%;
+  height: 23%;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(
+    180deg,
+    var(--reflect-frame-rim-highlight) 0 17%,
+    transparent 17% 30%,
+    var(--reflect-frame-rim-highlight) 30% 61%,
+    transparent 61% 69%,
+    var(--reflect-frame-rim-highlight) 69% 100%
+  );
+}
+
+.side-buttons--iphone::after {
+  top: 26%;
+  height: 12%;
 }
 
 .stage--framed.stage--actual .screen {
@@ -369,7 +396,9 @@ body {
 }
 
 .status__detail {
+  max-width: 100%;
   color: var(--vscode-descriptionForeground);
+  overflow-wrap: anywhere;
 }
 
 .status__action {

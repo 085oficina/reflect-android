@@ -126,18 +126,21 @@ describe('ViewOptions device frame', () => {
     expect(button()).toBeNull();
   });
 
-  it('draws the side keys around the screen box for any frame while the frame is shown', () => {
+  it('draws the platform side keys around the screen box while the frame is shown', () => {
     const { stage, canvas, options, frame } = setup();
     layout(stage, canvas, { width: 1000, height: 920 }, { width: 400, height: 800 }, { left: 20, top: 30, height: 800 });
     const keys = () => stage.querySelector<HTMLElement>('.side-buttons');
-    options.setFrame(GENERIC_FRAME);
+    options.setFrame({ ...GENERIC_FRAME, keys: 'android' });
     expect(keys()).toBeNull();
     frame.click();
+    expect(keys()?.className).toBe('side-buttons side-buttons--android');
     expect([keys()?.style.left, keys()?.style.top, keys()?.style.height]).toEqual(['20px', '30px', '800px']);
+    options.setFrame(GENERIC_FRAME);
+    expect(keys()).toBeNull();
     options.resetFrame();
     expect(keys()).toBeNull();
-    options.setFrame(IPHONE);
-    expect(keys()).not.toBeNull();
+    options.setFrame({ ...IPHONE, keys: 'iphone' });
+    expect(keys()?.className).toBe('side-buttons side-buttons--iphone');
     frame.click();
     expect(keys()).toBeNull();
     frame.click();

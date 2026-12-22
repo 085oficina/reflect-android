@@ -191,7 +191,7 @@ describe('extension', () => {
     await openDevice();
     view.webview.received.fire({ deviceId: 'R5CX123', message: { type: 'ready' } });
     await flushPromises();
-    expect(view.webview.posted).toContainEqual({ deviceId: 'R5CX123', message: { type: 'device-frame', frame: { screenCornerRadius: 0.06, bezel: 0.03, chin: 0 } } });
+    expect(view.webview.posted).toContainEqual({ deviceId: 'R5CX123', message: { type: 'device-frame', frame: { screenCornerRadius: 0.06, bezel: 0.03, chin: 0, keys: 'android' } } });
   });
 
   it('mirrors in an editor tab when configured', async () => {

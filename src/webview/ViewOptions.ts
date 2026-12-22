@@ -1,5 +1,5 @@
 import { isGenericFrame } from '../shared/deviceFrame';
-import type { DeviceFrame } from '../shared/protocol';
+import type { DeviceFrame, DeviceKeys } from '../shared/protocol';
 import type { Disposable } from './input/types';
 
 export type ZoomMode = 'fit' | 'actual';
@@ -119,7 +119,7 @@ export class ViewOptions implements Disposable {
 
   private applyFrame(): void {
     const frame = this.deviceFrame;
-    this.placeSideButtons(this.state.frame && frame !== undefined);
+    this.placeSideButtons(this.state.frame ? frame?.keys : undefined);
     if (!frame || isGenericFrame(frame)) {
       this.clearFrame();
       return;
@@ -153,15 +153,15 @@ export class ViewOptions implements Disposable {
     this.placeHomeButton(false, 0);
   }
 
-  /** Power and volume keys on the right edge, drawn by CSS around the screen box. */
-  private placeSideButtons(visible: boolean): void {
-    if (!visible) {
+  /** Hardware keys on the edges, drawn by CSS around the screen box. */
+  private placeSideButtons(keys: DeviceKeys | undefined): void {
+    if (keys === undefined) {
       this.sideButtons?.remove();
       this.sideButtons = undefined;
       return;
     }
     const buttons = this.sideButtons ?? this.stage.appendChild(document.createElement('div'));
-    buttons.className = 'side-buttons';
+    buttons.className = `side-buttons side-buttons--${keys}`;
     buttons.style.left = `${this.canvas.offsetLeft}px`;
     buttons.style.top = `${this.canvas.offsetTop}px`;
     buttons.style.width = `${this.canvas.offsetWidth}px`;

@@ -21,9 +21,11 @@ describe('androidFrameForModel', () => {
     expect(radius('Pixel 7a')).toBe(0.085);
   });
 
-  it('falls back to the generic frame for unknown or missing models', () => {
-    expect(androidFrameForModel('Moto g84')).toBe(GENERIC_FRAME);
-    expect(androidFrameForModel('Pixel 5')).toBe(GENERIC_FRAME);
-    expect(androidFrameForModel(undefined)).toBe(GENERIC_FRAME);
+  it('falls back to the generic frame for unknown or missing models, always with Android keys', () => {
+    const generic = { ...GENERIC_FRAME, keys: 'android' };
+    expect(androidFrameForModel('Moto g84')).toEqual(generic);
+    expect(androidFrameForModel('Pixel 5')).toEqual(generic);
+    expect(androidFrameForModel(undefined)).toEqual(generic);
+    expect(androidFrameForModel('SM S928B').keys).toBe('android');
   });
 });

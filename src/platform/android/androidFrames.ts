@@ -27,6 +27,8 @@ const BODIES: readonly Body[] = [
   { model: /^Pixel [67]/, frame: { screenCornerRadius: 0.085, bezel: 0.03, chin: 0 } },
 ];
 
-/** The frame for an Android model, or the generic one when the model is unknown. */
-export const androidFrameForModel = (model: string | undefined): DeviceFrame =>
-  BODIES.find((body) => model !== undefined && body.model.test(model))?.frame ?? GENERIC_FRAME;
+/** The frame for an Android model (the generic one when unknown), always with Android side keys. */
+export const androidFrameForModel = (model: string | undefined): DeviceFrame => ({
+  ...(BODIES.find((body) => model !== undefined && body.model.test(model))?.frame ?? GENERIC_FRAME),
+  keys: 'android',
+});

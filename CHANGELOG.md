@@ -13,7 +13,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- The device frame has an aluminium rim, side keys and a shadow sized to the whole phone.
+- The device frame has an aluminium rim, a shadow sized to the whole phone and side keys where the real ones are: volume and power on the right for Android, action button and volume on the left and side button on the right for iPhone. iPhone 17e gets its own frame.
+
+### Fixed
+
+- Long error messages (such as file paths) wrap instead of running off the sides of the view.
 
 ## [0.3.2] - 2026-12-22
 
