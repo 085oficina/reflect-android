@@ -61,9 +61,10 @@ describe('AndroidPlatform', () => {
     expect(build().capabilities(device()).videoDecoder).toBe('hardware');
   });
 
-  it('frames every device with the generic look the webview used before frames existed', () => {
-    expect(build().frame()).toEqual({ screenCornerRadius: 0.075, bezel: 0.027, chin: 0 });
-    expect(build().frame()).toBe(GENERIC_FRAME);
+  it('frames known phones by model and everything else with the generic look', () => {
+    expect(build().frame(device({ model: 'SM S928B' }))).toEqual({ screenCornerRadius: 0.03, bezel: 0.017, chin: 0 });
+    expect(build().frame(device({ model: 'Moto g84' }))).toBe(GENERIC_FRAME);
+    expect(build().frame(device({ kind: 'emulator', model: 'sdk gphone64 arm64' }))).toBe(GENERIC_FRAME);
   });
 
   it('creates a scrcpy mirror session', () => {

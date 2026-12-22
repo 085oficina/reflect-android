@@ -3,11 +3,11 @@ import type { IDeviceLeasePool } from '../../device/types';
 import type { Device } from '../../devices/types';
 import { MirrorSession } from '../../scrcpy/MirrorSession';
 import type { IScrcpyLauncher, IServerBinary, MirrorOptions } from '../../scrcpy/types';
-import { GENERIC_FRAME } from '../../shared/deviceFrame';
 import type { ActionId } from '../../shared/actions';
 import type { DeviceFrame } from '../../shared/protocol';
 import type { ToolsTab } from '../../shared/toolsProtocol';
 import type { IMirrorSession, IPlatform, PlatformCapabilities, PlatformCopy } from '../types';
+import { androidFrameForModel } from './androidFrames';
 
 const ANDROID_ACTIONS: readonly ActionId[] = ['back', 'home', 'recents', 'rotate', 'screenPower', 'screenshot', 'record', 'devMenu', 'reload', 'reverseMetro'];
 
@@ -53,8 +53,8 @@ export class AndroidPlatform implements IPlatform {
     return { actions: ANDROID_ACTIONS, tools: ALL_TABS, copy, videoDecoder: 'hardware', acceptsDrops: false };
   }
 
-  frame(): DeviceFrame {
-    return GENERIC_FRAME;
+  frame(device: Device): DeviceFrame {
+    return androidFrameForModel(device.model);
   }
 
   createMirrorSession(device: Device): IMirrorSession {
